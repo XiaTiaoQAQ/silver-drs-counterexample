@@ -4,7 +4,7 @@ message: "If you use these counterexamples, exact certificates, Lean 4 proofs, o
 type: software
 authors:
   - family-names: Wang
-    given-names: Yifan
+    given-names: YiFan
     alias: XiaTiaoQAQ
     email: wangyifan@404.fan
 repository-code: "https://github.com/XiaTiaoQAQ/silver-drs-counterexample"
