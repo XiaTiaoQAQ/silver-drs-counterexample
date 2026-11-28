@@ -87,11 +87,14 @@ python3 -B replay_counterexample.py certificates/counterexample-unit.json
 ### 2. Lean 4.14.0 内核验证（0 `sorry`、0 自定义公理、0 `native_decide`）
 
 ```bash
-lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Data/Real/Sqrt.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/FieldSimp.lean
+lake exe cache get
 lake build
+lake env lean EndToEndCounterexample.lean
 ```
 
-[`Counterexample.lean`](Counterexample.lean) 全部核心定理仅依赖 Lean 标准公理 `[propext, Classical.choice, Quot.sound]`（支撑检验与尾部条件仅依赖 `[propext]`）。完整运行记录见 [`verification.txt`](verification.txt)。
+默认构建中的 `SilverDR.Counterexample.conjecture_5_6_counterexample` 是无前提定理。它从整数表构造标准 1539 维欧氏空间上的两个函数，证明全局凸性、梯度余强制性、两次近端映射与原点不动点，并验证全部 2048 次查询和 2047 次更新。末次目标差严格超过猜想上界的 71 倍。[端到端定理](EndToEndCounterexample.lean)
+
+同一模块还证明所有 $m \ge 9$ 的二幂反例，以及该族单位半径实例的绝对末次目标差趋于正无穷。上述四个顶层定理的公理输出均为 `[propext, Classical.choice, Quot.sound]`。[核验记录](verification.txt)
 
 ### 3. 致谢
 

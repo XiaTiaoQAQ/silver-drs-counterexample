@@ -98,23 +98,15 @@ python3 -B replay_counterexample.py certificates/counterexample-unit.json
 
 ### 2. Lean 4.14.0 Kernel Verification (`0 sorry`, `0` custom axioms, `0 native_decide`)
 
-All eight Lean 4.14.0 modules (`Counterexample.lean`, `OneQuery.lean`, `TwoQueries.lean`, `Contractive.lean`, `Polyhedral.lean`, `Quadratic.lean`, `SilverTheory.lean`, `SilverLift.lean`) compile cleanly against the pinned `mathlib` commit (`4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`):
+The default build checks the 2048-query counterexample and the entire dyadic family against Mathlib commit `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`. The main theorem, `SilverDR.Counterexample.conjecture_5_6_counterexample`, has no hypotheses and constructs its witnesses in standard 1539-dimensional Euclidean space. [End-to-end theorems](EndToEndCounterexample.lean)
 
 ```bash
-lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Data/Real/Sqrt.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/FieldSimp.lean
+lake exe cache get
 lake build
+lake env lean EndToEndCounterexample.lean
 ```
 
-Verified axiom audit for [`Counterexample.lean`](Counterexample.lean):
-
-```text
-'SilverDR.Counterexample.reconstruct_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SilverDR.Counterexample.first_supports' depends on axioms: [propext]
-'SilverDR.Counterexample.second_supports' depends on axioms: [propext]
-'SilverDR.Counterexample.ratio_gt_71' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SilverDR.Counterexample.local_support_values' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SilverDR.Counterexample.tail_conditions' depends on axioms: [propext]
-```
+The last command prints the axioms for the concrete counterexample, the extension to every $m \ge 9$, divergence of the absolute terminal gaps, and the unboundedness theorem. Each depends on `[propext, Classical.choice, Quot.sound]`. [Verification log](verification.txt)
 
 ### 3. Positive Certificates & Companion Checks
 
@@ -135,8 +127,8 @@ python3 -B simplex_witness.py --self-test
 
 ### 4. Trust Boundary Statement
 
-* **Lean 4.14.0 kernel ([`Counterexample.lean`](Counterexample.lean)):** proves all local 4-query integer support inequalities, all 9 adjacent-block scaled bridge inequalities, the unbounded tail-extension inequalities, the strict violation `ratio > 71`, and `reconstruct_pair` (deriving both unrestricted proximal minimizations from global supporting planes of $\phi$ and $g$). Uses pure kernel reduction (`decide`, `nlinarith`, `linarith`) with zero `sorry`, zero custom axioms, and zero `native_decide`.
-* **Mathematical text + two independent exact Python verifiers:** [`paper/counterexample.pdf`](paper/counterexample.pdf) proves global $L$-smoothness of the Moreau envelope $f = \mathrm{Moreau}_{1/L}(\phi)$ and the orthogonal-site embedding in $\mathbb{R}^{1539}$; [`shifted_blocks.py`](shifted_blocks.py) (exact $\mathbb{Q}(\sqrt{2})$) and [`replay_counterexample.py`](replay_counterexample.py) (independent 224-bit outward-rounded interval replay across all 10,757,122 ordered support pairs) cross-verify the full ambient trajectory.
+* The Lean kernel checks the integer table, the isometry between overlapping blocks and standard coordinates, global convexity and gradient cocoercivity, both proximal maps, all 2047 updates, and the strict terminal comparison. The dyadic proof uses the same table and gives unit-radius instances whose absolute objective gaps tend to infinity. [Integer table](Counterexample.lean) · [End-to-end proof](EndToEndCounterexample.lean)
+* The paper describes the construction. The exact and interval Python verifiers provide independent numerical bounds and also cover the two additional certificates in §1 above. [Paper](paper/counterexample.pdf) · [Exact verifier](shifted_blocks.py) · [Ambient-coordinate replay](replay_counterexample.py)
 
 ---
 

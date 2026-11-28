@@ -190,3 +190,36 @@ Certificate SHA-256
 31afd507f73d9d2697e4031112b4b3a39b90f2a8ba366b616a15c84dc9259dc4  certificates/counterexample-1024.json
 d3a3b2d7b5ecb13221a2786a8a5ee87355c8820155fd32a0e5f18576703ee767  certificates/counterexample-unit.json
 2655e2dc517c607a152979ad239bec09066a69017570b56bcf88db316b07c200  certificates/counterexample.json
+
+2026-11-28  End-to-end kernel refutation of Conjecture 5.6
+
+Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+Lake version 5.0.0-410fab7 (Lean version 4.14.0)
+Mathlib commit 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84
+Branch feat/lean-end-to-end. The root project build directory was empty at the start.
+The pinned dependency cache was reused. The proof build ran no Python verifier.
+
+lake build
+ℹ [1931/1932] Built EndToEndCounterexample
+Build completed successfully.
+
+lake env lean --trust=0 EndToEndCounterexample.lean
+'SilverDR.Counterexample.conjecture_5_6_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Counterexample.all_dyadic_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Counterexample.terminal_gaps_tend_to_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Counterexample.unbounded_last_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0. A separate import and axiom audit covered all 58 public theorems
+declared in the eight new Lean sources. Every axiom set was contained in
+[propext, Classical.choice, Quot.sound].
+
+The concrete theorem constructs both objectives on EuclideanSpace ℝ (Fin 1539).
+It proves Assumption 5 and the admissibility of γ = 1, verifies 2048 proximal
+query pairs and 2047 recursive silver updates, and refutes the proposed bound
+with a terminal gap strictly greater than 71 / (4 * (1 + √2)^11).
+For every m ≥ 9 the same table gives a counterexample at N = 4 * 2^m.
+Across these unit-radius instances the absolute terminal gaps tend to +∞.
+
+git grep -nwE 'sorry|sorryAx|admit|axiom|native_decide|ofReduceBool|implemented_by|extern|unsafe|partial' -- '*.lean'
+No matches in the 16 project Lean sources.
+The workflow YAML and the shell syntax of both jobs passed local checks.
+Both source and axiom audit steps of the lean-kernel job passed locally.

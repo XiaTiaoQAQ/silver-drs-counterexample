@@ -43,10 +43,33 @@ jobs:
           python3 -B first_query.py --self-test
           python3 -B simplex_witness.py --self-test
 
-      - name: Check Lean sources for sorry / admit / axiom / native_decide
+  lean-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - name: Restore Mathlib objects
+        run: lake exe cache get
+
+      - name: Check all project Lean sources
         run: |
-          if grep -rnE '\b(sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial)\b' *.lean; then
-            echo "Forbidden Lean keyword found!"
+          if git grep -nwE 'sorry|sorryAx|admit|axiom|native_decide|ofReduceBool|implemented_by|extern|unsafe|partial' -- '*.lean'; then
             exit 1
           fi
-          echo "All 8 Lean 4.14.0 modules are pure-kernel (0 sorry, 0 custom axioms, 0 native_decide)."
+
+      - name: Build the default targets with the pinned toolchain
+        run: lake build
+
+      - name: Check the axioms of every end-to-end theorem
+        shell: bash
+        run: |
+          lake env lean --trust=0 EndToEndCounterexample.lean | tee "$RUNNER_TEMP/silver-axioms.txt"
+          for theorem in conjecture_5_6_counterexample all_dyadic_counterexamples terminal_gaps_tend_to_infinity unbounded_last_objective; do
+            grep -Fx "'SilverDR.Counterexample.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/silver-axioms.txt"
+          done

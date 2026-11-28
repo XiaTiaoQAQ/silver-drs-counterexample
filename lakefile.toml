@@ -1,6 +1,6 @@
 name = "SilverDRS"
 version = "0.1.0"
-defaultTargets = ["SilverTheory", "OneQuery", "TwoQueries", "Contractive", "Polyhedral", "Quadratic", "SilverLift", "Counterexample"]
+defaultTargets = ["SilverTheory", "OneQuery", "TwoQueries", "Contractive", "Polyhedral", "Quadratic", "SilverLift", "Counterexample", "EndToEndCounterexample"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,6 @@ name = "SilverLift"
 
 [[lean_lib]]
 name = "Counterexample"
+
+[[lean_lib]]
+name = "EndToEndCounterexample"
