@@ -8,8 +8,16 @@ authors:
     alias: XiaTiaoQAQ
     email: wangyifan@404.fan
 repository-code: "https://github.com/XiaTiaoQAQ/silver-drs-counterexample"
-url: "https://github.com/XiaTiaoQAQ/silver-drs-counterexample"
+url: "https://doi.org/10.5281/zenodo.24619665"
+doi: "10.5281/zenodo.24619665"
 version: "v1.0.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24619665"
+    description: "Zenodo archival release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24619664"
+    description: "Zenodo concept DOI (all versions)"
 license: MIT
 date-released: "2026-11-28"
 keywords:

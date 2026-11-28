@@ -1,5 +1,6 @@
 # 银步长 Douglas–Rachford 分裂猜想的反例与末次目标值紧界
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24619664.svg)](https://doi.org/10.5281/zenodo.24619664)
 [![Lean 4.14.0](https://img.shields.io/badge/Lean-4.14.0-blue.svg)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Verify CI](https://github.com/XiaTiaoQAQ/silver-drs-counterexample/actions/workflows/verify.yml/badge.svg)](https://github.com/XiaTiaoQAQ/silver-drs-counterexample/actions/workflows/verify.yml)
@@ -8,6 +9,7 @@
 
 **作者：** 王逸凡（GitHub：[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · 邮箱：`wangyifan@404.fan`）  
 **日期：** 2026 年 11 月 28 日  
+**Zenodo 永久存档：** [10.5281/zenodo.24619665](https://doi.org/10.5281/zenodo.24619665)（`v1.0.0`） · [10.5281/zenodo.24619664](https://doi.org/10.5281/zenodo.24619664)（所有版本）  
 **研究论文：** [独立反例短稿 PDF](paper/counterexample.pdf)（[LaTeX 源码](paper/counterexample.tex)） · [完整工作长稿 PDF](paper/silver-drs.pdf)（[LaTeX 源码](paper/silver-drs.tex)）
 
 ---

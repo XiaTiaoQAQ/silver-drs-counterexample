@@ -1,5 +1,6 @@
 # A Counterexample to the Silver Douglas–Rachford Conjecture
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24619664.svg)](https://doi.org/10.5281/zenodo.24619664)
 [![Lean 4.14.0](https://img.shields.io/badge/Lean-4.14.0-blue.svg)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Verify CI](https://github.com/XiaTiaoQAQ/silver-drs-counterexample/actions/workflows/verify.yml/badge.svg)](https://github.com/XiaTiaoQAQ/silver-drs-counterexample/actions/workflows/verify.yml)
@@ -8,6 +9,7 @@
 
 **Author:** Yifan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · `wangyifan@404.fan`)  
 **Date:** November 28, 2026  
+**Zenodo Archive:** [10.5281/zenodo.24619665](https://doi.org/10.5281/zenodo.24619665) (`v1.0.0`) · [10.5281/zenodo.24619664](https://doi.org/10.5281/zenodo.24619664) (all versions)  
 **Manuscripts:** [Standalone Counterexample Note (PDF)](paper/counterexample.pdf) ([LaTeX](paper/counterexample.tex)) · [Full Research Manuscript (PDF)](paper/silver-drs.pdf) ([LaTeX](paper/silver-drs.tex))
 
 ---
@@ -156,12 +158,15 @@ tectonic paper/silver-drs.tex
 If you use these counterexamples, certificates, or formal proofs, please cite [`CITATION.cff`](CITATION.cff) or:
 
 ```bibtex
-@misc{wang2026silverdrs,
+@software{wang2026silverdrs,
   author       = {Yifan Wang},
   title        = {A Counterexample to the Silver Douglas--Rachford Conjecture and Sharp Last-Shadow Bounds},
   year         = {2026},
   month        = nov,
-  howpublished = {\url{https://github.com/XiaTiaoQAQ/silver-drs-counterexample}}
+  version      = {v1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24619665},
+  url          = {https://doi.org/10.5281/zenodo.24619665}
 }
 ```
 
