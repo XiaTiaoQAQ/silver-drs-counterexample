@@ -9,7 +9,7 @@
 
 **Author:** Yifan Wang ([`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · `wangyifan@404.fan`)  
 **Date:** November 28, 2026  
-**Zenodo Archive:** [10.5281/zenodo.24619665](https://doi.org/10.5281/zenodo.24619665) (`v1.0.0`) · [10.5281/zenodo.24619664](https://doi.org/10.5281/zenodo.24619664) (all versions)  
+**Zenodo Archive:** [10.5281/zenodo.24621076](https://doi.org/10.5281/zenodo.24621076) (`v1.1.0`) · [10.5281/zenodo.24619664](https://doi.org/10.5281/zenodo.24619664) (all versions)  
 **Manuscripts:** [Standalone Counterexample Note (PDF)](paper/counterexample.pdf) ([LaTeX](paper/counterexample.tex)) · [Full Research Manuscript (PDF)](paper/silver-drs.pdf) ([LaTeX](paper/silver-drs.tex))
 
 ---
@@ -155,10 +155,10 @@ If you use these counterexamples, certificates, or formal proofs, please cite [`
   title        = {A Counterexample to the Silver Douglas--Rachford Conjecture and Sharp Last-Shadow Bounds},
   year         = {2026},
   month        = nov,
-  version      = {v1.0.0},
+  version      = {v1.1.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24619665},
-  url          = {https://doi.org/10.5281/zenodo.24619665}
+  doi          = {10.5281/zenodo.24621076},
+  url          = {https://doi.org/10.5281/zenodo.24621076}
 }
 ```
 

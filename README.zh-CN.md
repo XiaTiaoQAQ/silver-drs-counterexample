@@ -9,7 +9,7 @@
 
 **作者：** 王逸凡（GitHub：[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ) · 邮箱：`wangyifan@404.fan`）  
 **日期：** 2026 年 11 月 28 日  
-**Zenodo 永久存档：** [10.5281/zenodo.24619665](https://doi.org/10.5281/zenodo.24619665)（`v1.0.0`） · [10.5281/zenodo.24619664](https://doi.org/10.5281/zenodo.24619664)（所有版本）  
+**Zenodo 永久存档：** [10.5281/zenodo.24621076](https://doi.org/10.5281/zenodo.24621076)（`v1.1.0`） · [10.5281/zenodo.24619664](https://doi.org/10.5281/zenodo.24619664)（所有版本）  
 **研究论文：** [独立反例短稿 PDF](paper/counterexample.pdf)（[LaTeX 源码](paper/counterexample.tex)） · [完整工作长稿 PDF](paper/silver-drs.pdf)（[LaTeX 源码](paper/silver-drs.tex)）
 
 ---
