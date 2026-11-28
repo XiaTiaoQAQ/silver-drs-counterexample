@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,graphicx,microtype,xcolor,xurl,hyperref}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{linkblue}{HTML}{0F4C81}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={A Counterexample to the Silver Douglas--Rachford Conjecture},
+  pdfauthor={Yifan Wang (XiaTiaoQAQ)},
+  pdfsubject={Disproof of Conjecture 5.6 of Abbaszadehpeivasti and Zamani (arXiv:2509.06676v2)}
+}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\qedmark}{\hfill\(\square\)}
+\newcommand{\subhead}[1]{\smallskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{.34em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} A Counterexample to the Silver\\[2pt]Douglas--Rachford Conjecture}\\[8pt]
+{\large Yifan Wang\footnote{Email: \href{mailto:wangyifan@404.fan}{\texttt{wangyifan@404.fan}} \(\cdot\) GitHub: \href{https://github.com/XiaTiaoQAQ/silver-drs-counterexample}{\texttt{XiaTiaoQAQ/silver-drs-counterexample}}.}}\\[4pt]
+{\small November 28, 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}\quad
+We disprove Conjecture~5.6 of Abbaszadehpeivasti and Zamani (\href{https://arxiv.org/abs/2509.06676}{arXiv:2509.06676v2}) on the last-iterate objective convergence rate of Douglas--Rachford splitting with the silver stepsize schedule.
+For \(\gamma=1\), \(L=9/5 < 2\sqrt{2}-1\), and \(N = 2048 = 2^{11}\), we construct an explicit \(L\)-smooth convex function \(f\) (the Moreau envelope of a finite polyhedral convex function) and a finite polyhedral convex function \(g\) on \(\R^{1539}\), both minimized at zero with unit initial radius, whose terminal objective gap exceeds the conjectured upper bound \(1/(4\gamma\rho^{11})\) by a factor strictly between \(71.183311469\) and \(71.183311470\).
+Additional certificates establish violations exceeding \(84.17730\times\) at \(N=1024\) (\(\gamma L = 9/5\)) and \(55.87239\times\) at the standard proximal parameter \(\gamma L = 1\) (\(N=2048\)).
+Moreover, replicating the same finite integer table along consecutive orthogonal coordinate sites produces strict counterexamples at every larger dyadic horizon \(N = 2^k\), with the unit-radius last-iterate objective gap diverging to \(+\infty\).
+All supporting inequalities, bridge updates, tail conditions, and ratio bounds are independently verified by exact \(\mathbb{Q}(\sqrt{2})\) arithmetic, outward-rounded ambient-coordinate interval arithmetic (\(10{,}757{,}122\) ordered support pairs), and the Lean~4.14.0 kernel (\texttt{Counterexample.lean}, zero \texttt{sorry}, zero custom axioms).
+
+\medskip
+{\renewcommand{\newpage}{\medskip}\input{shifted-blocks}}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/counterexample_blowup.pdf}
+\caption{\emph{Left:} Phase transition between certified tight small-horizon bounds (\(N \le 64\), companion full manuscript) and failure of Conjecture~5.6 at \(N \ge 1024\). \emph{Right:} Exact ratio of terminal objective gap to the conjectured ceiling \(1/(4\gamma\rho^k)\) across regimes.}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/shifted_block_mechanism.pdf}
+\caption{\emph{Left:} Shifted orthogonal-site architecture in \(\R^{1539} = (\R^3)^{513}\); non-adjacent blocks have zero inner product, reducing all \(10{,}757{,}122\) global support checks to \(788\) local \(\mathbb{Q}(\sqrt{2})\) tests. \emph{Right:} Exact dyadic block-scale trajectory \(R_j\) across all \(512\) blocks of the \(N=2048\) main counterexample.}
+\end{figure}
+
+\subhead{Code and Acknowledgments.}
+All exact certificates, zero-dependency Python verifiers (\texttt{shifted\_blocks.py}, \texttt{replay\_counterexample.py}), Lean~4.14.0 modules (\texttt{Counterexample.lean} and companion files), and the accompanying full manuscript (\texttt{paper/silver-drs.pdf}) are available at \url{https://github.com/XiaTiaoQAQ/silver-drs-counterexample}.
+AI tools were used to assist with exploration and verification.
+
+\medskip
+\noindent\begin{minipage}{\textwidth}
+\begin{small}\raggedright
+\textbf{References}\par\smallskip
+[1] H. Abbaszadehpeivasti and M. Zamani. \emph{On the convergence rate of the Douglas--Rachford splitting algorithm}, Conjecture~5.6. \href{https://arxiv.org/abs/2509.06676}{arXiv:2509.06676v2} (2025).\par
+[2] J. M. Altschuler and P. A. Parrilo. \emph{Acceleration by Stepsize Hedging: Silver Stepsize Schedule for Smooth Convex Optimization}. Mathematical Programming (2025), \href{https://arxiv.org/abs/2309.07879}{arXiv:2309.07879}.\par
+[3] B. Grimmer, K. Shu, and A. L. Wang. \emph{Composing Optimized Stepsize Schedules for Gradient Descent}. \href{https://arxiv.org/abs/2410.16249}{arXiv:2410.16249} (2024).\par
+[4] A. B. Taylor, J. M. Hendrickx, and F. Glineur. \emph{Smooth Strongly Convex Interpolation and Exact Worst-case Performance of First-order Methods}. Mathematical Programming 161, 307--345 (2017).\par
+\end{small}
+\end{minipage}
+\end{document}

@@ -1,0 +1,116 @@
+\newpage
+\section{A block with two independent return directions}
+A short block can send its terminal residual in a different direction
+from its terminal state. Let the columns of \(U\) be two initial states.
+We prescribe the queries linearly for starts \(Uv\), \(v\in\R^2_+\).
+Write \(E\) and \(D\) for the matrices of terminal states and residuals.
+Suppose the two matrices \(A,B\) satisfying
+\[
+ UA=E-(1+s/\rho)D,\qquad UB=-sD
+\]
+are entrywise nonnegative. At the end of a base block the seam of
+length \(1+s\rho^{j-1}\) then sends coefficient vector \(v\) to
+\(C_jv\), where \(C_j=A+(\rho^j-1)B/\rho\).
+Define \(P_0=I\) and \(P_{j+1}=P_jC_jP_j\).
+The input to the last base block after \(j\) doublings is exactly \(UP_jv\).
+Indeed, the first half ends after applying the base block from \(UP_jv\).
+The middle seam gives \(UC_jP_jv\), from which the right half has the
+claimed last-block input. This induction retains the order of the matrix factors.
+
+\textbf{Proposition 8.} Suppose that throughout the base cone
+\(F(y_e(Uv))=v^\top T v/2\), with both functions nonnegative, minimized
+at zero, and with the prescribed base queries realized as above. At
+\(j\) doublings a strict violation with some initial coefficient
+\(v\ge0\) exists exactly when
+\[
+ U^\top U-2s\rho^jP_j^\top T P_j
+\]
+takes a negative quadratic value on the nonnegative orthant.
+Suppose that at some \(J\) there is \(v\ge0\) with
+\[
+ C_JP_Jv\ge v,\qquad
+ \beta=\inf_{z\ge P_Jv} z^\top Tz>0
+\]
+in coordinatewise order. Then the same functions and start \(Uv\)
+violate the proposed bound at every \(J+t\) for which
+\(2s\rho^{J+t}\beta>\norm{Uv}^2\).
+
+\emph{Proof.} The first assertion follows by substituting the last-block
+input in the objective. The matrices \(P_j\) preserve order, and
+\(C_{j+1}\ge C_j\) entrywise. If \(P_jv\ge P_Jv\) for \(j\ge J\),
+then \(C_jP_jv\ge C_JP_Jv\ge v\), hence
+\(P_{j+1}v=P_jC_jP_jv\ge P_jv\). Induction gives the lower bound
+\(\beta/2\) on the terminal objective. The order induction also holds
+for nonlinear order-preserving maps with \(C_j(x)\ge C_J(x)\); this
+step is verified in \texttt{SilverLift.lean}.\qedmark
+
+For two coordinates the test for \(v\) can be made on the segment
+\(v=(t,1-t)\). For a fixed \(z_0=P_Jv\), every \(z\ge z_0\) scales
+down onto one of the two boundary faces while preserving feasibility.
+The nonnegative quadratic cannot increase under this scaling. Minimizing
+the two one-variable quadratics on their respective half-lines yields
+\(\beta\) exactly.
+
+\subhead{Realizing every input in the cone.}
+At sample \(i\) let \(Z_i,V_i\) have the two spatial points and
+the two putative subgradients as columns. There is a closed nonnegative
+convex degree-two function \(H\) with
+\(V_i u\in\partial H(Z_i u)\) for all \(i\) and all \(u\in\R^2_+\)
+exactly under the following conditions. The matrices
+\(M_i=V_i^\top Z_i\) are symmetric positive semidefinite, and for every
+ordered pair of distinct samples the following form is copositive
+(nonnegative on the nonnegative orthant):
+\[
+ \begin{pmatrix}
+ M_i&-V_i^\top Z_j\\
+ -Z_j^\top V_i&M_j
+ \end{pmatrix}.
+\]
+\newpage
+Indeed homogeneity and the subgradient give
+\(H(Z_i u)=u^\top M_i u/2\). Differentiating this expression at interior
+coefficient vectors shows that \(M_i\) is symmetric, since the pulled-back
+subgradient is \(M_i^\top u\). Convexity on the interior gives its
+positive semidefiniteness. Support at \(Z_i u\) evaluated at \(Z_j v\)
+gives precisely the displayed copositivity. Conversely set
+\[
+ H(z)=\sup_{i,\ u\ge0}
+       \left\{\ip{V_i u}{z}-\tfrac12 u^\top M_i u\right\}.
+\]
+The supremum of these affine functions is closed, convex, nonnegative and
+zero at the origin. Rescaling \(u\) gives degree-two homogeneity.
+At \(Z_jv\) the copositivity tests bound every term by
+\(v^\top M_jv/2\), attained by \((j,v)\). The self-pair follows
+from positive semidefiniteness. The maximizing slope supplies the required
+subgradient, including on the boundary rays.
+
+Apply the test to the same two lists as in Proposition 7, now with two
+columns per entry. Moreau smoothing of the first interpolant gives the
+stated \(L\); the terminal quadratic \(T\) is the symmetric part of
+\((V_\dagger+Q_e)^\top Y_e\) by homogeneity. Its positive
+semidefiniteness also follows from convexity of \(F(Y_e v)\) on the
+interior. The checker \texttt{cone\_return.py} tests copositivity over
+\(\mathbb Q(\sqrt2)\) by minimizing on the standard simplex. For a
+minimizer of smallest support \(I\), stationarity gives
+\(K_{II} x=\mu\mathbf1\), \(\mathbf1^\top x=1\). Its bordered system
+is nonsingular. Otherwise a nonzero null direction \((d,a)\) satisfies
+\(K_{II}d=a\mathbf1\), \(\mathbf1^\top d=0\); symmetry gives
+\(a=x^\top K_{II}d=0\). Moving along \(d\) to the boundary preserves
+the value and reduces the support. Enumerating the faces therefore
+recovers the global minimum even for singular quadratic forms.
+
+For an independent control, set \(f=0\) and take the gradient of the
+second Moreau envelope equal to \(H_+w\) on \(w_1\ge0\) and \(H_-w\)
+on \(w_1\le0\). Take
+\[
+ H_+=\tfrac1{100}\begin{pmatrix}90&2\\2&90\end{pmatrix},
+ \qquad H_-=\tfrac1{100}\begin{pmatrix}87&2\\2&90\end{pmatrix}.
+\]
+The gradients agree on the interface and both Hessians have spectrum
+in \((0,1)\), so they define a convex 1-smooth potential, the unit
+Moreau envelope of a closed convex function. With \(U=I\) and a
+base step of 2 the two return matrices do not commute. The persistence
+test certifies a crossing at eight queries and direct iteration
+independently verifies it. The prescribed silver base passes the
+negative control. A silver block meeting the crossing test remains
+to be found.

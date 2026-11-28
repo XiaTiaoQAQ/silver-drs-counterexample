@@ -1,0 +1,85 @@
+{
+  "python": "3.11.15",
+  "packages": {
+    "PEPit": "0.5.1",
+    "cvxpy": "1.9.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "clarabel": "0.11.1"
+  },
+  "solver": "CLARABEL",
+  "results": [
+    {
+      "N": 2,
+      "gamma_L": 1.82,
+      "schedule": "silver",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.10355339089430476,
+      "witness_value": 0.10355339059327377,
+      "estimate_over_witness": 1.0000000029070124
+    },
+    {
+      "N": 4,
+      "gamma_L": 1.82,
+      "schedule": "silver",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.042893219534553544,
+      "witness_value": 0.042893218813452476,
+      "estimate_over_witness": 1.0000000168115402
+    },
+    {
+      "N": 8,
+      "gamma_L": 1.82,
+      "schedule": "silver",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.017766960500211117,
+      "witness_value": 0.01776695296636881,
+      "estimate_over_witness": 1.0000004240368239
+    },
+    {
+      "N": 16,
+      "gamma_L": 1.82,
+      "schedule": "silver",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.00735943273678293,
+      "witness_value": 0.007359312880714853,
+      "estimate_over_witness": 1.0000162863123254
+    },
+    {
+      "N": 2,
+      "gamma_L": 1.82,
+      "schedule": "unit",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.12500000017009158,
+      "witness_value": 0.125,
+      "estimate_over_witness": 1.0000000013607326
+    },
+    {
+      "N": 4,
+      "gamma_L": 1.82,
+      "schedule": "unit",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.06250000038556944,
+      "witness_value": 0.0625,
+      "estimate_over_witness": 1.000000006169111
+    },
+    {
+      "N": 8,
+      "gamma_L": 1.82,
+      "schedule": "unit",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.03125000146641222,
+      "witness_value": 0.03125,
+      "estimate_over_witness": 1.000000046925191
+    },
+    {
+      "N": 16,
+      "gamma_L": 1.82,
+      "schedule": "unit",
+      "status": "optimal_inaccurate",
+      "PEP_estimate": 0.01562500067907148,
+      "witness_value": 0.015625,
+      "estimate_over_witness": 1.0000000434605747
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+Lean 4.14.0 / mathlib 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84
+lake build
+'SilverOne.one_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverOne.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverOne.line_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverOne.line_witness_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverTwo.two_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Polyhedral.gradient_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Polyhedral.gradient_shadow_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Polyhedral.finite_moreau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Polyhedral.vertical_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.common_gradient_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.isotropic_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.reflected_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.reflected_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.joint_potential_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.silver_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.prox_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.terminal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.constant_relaxation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.envelope_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.scalar_shadow_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverContractive.all_silver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverContractive.strongly_convex_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Quadratic.scalar_silver' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+python3 -O -B verify.py 1 2 3 4 5 6 7
+N=2: exact objective coefficients, PSD rank 5, 16 interpolation multipliers, sharp bound [-1, 1, 4], principal block > 2^-32 I.
+N=4: exact objective coefficients, PSD rank 9, 46 interpolation multipliers, sharp bound [3, -2, 4], principal block > 2^-32 I.
+N=8: exact objective coefficients, PSD rank 17, 154 interpolation multipliers, sharp bound [-7, 5, 4], principal block > 2^-32 I.
+N=16: exact objective coefficients, PSD rank 33, 562 interpolation multipliers, sharp bound [17, -12, 4], principal block > 2^-32 I.
+N=32: exact objective coefficients, PSD rank 65, 2146 interpolation multipliers, sharp bound [-41, 29, 4], principal block > 2^-32 I.
+N=64: exact objective coefficients, PSD rank 129, 8386 interpolation multipliers, sharp bound [99, -70, 4], principal block > 2^-32 I.
+N=128: exact objective coefficients, PSD rank 257, 33154 interpolation multipliers, sharp bound [-239, 169, 4], principal block > 2^-32 I.
+python3 -O -B verify.py 8
+N=256: exact objective coefficients, PSD rank 513, 131842 interpolation multipliers, sharp bound [577, -408, 4], principal block > 2^-32 I.
+
+python3 -O -B verify.py 1 2 3 4 5 6 7 --psd dyadic
+N=2: exact objective coefficients, PSD rank 5, 16 interpolation multipliers, sharp bound [-1, 1, 4], principal block > 2^-32 I.
+N=4: exact objective coefficients, PSD rank 9, 46 interpolation multipliers, sharp bound [3, -2, 4], principal block > 2^-32 I.
+N=8: exact objective coefficients, PSD rank 17, 154 interpolation multipliers, sharp bound [-7, 5, 4], principal block > 2^-32 I.
+N=16: exact objective coefficients, PSD rank 33, 562 interpolation multipliers, sharp bound [17, -12, 4], principal block > 2^-32 I.
+N=32: exact objective coefficients, PSD rank 65, 2146 interpolation multipliers, sharp bound [-41, 29, 4], principal block > 2^-32 I.
+N=64: exact objective coefficients, PSD rank 129, 8386 interpolation multipliers, sharp bound [99, -70, 4], principal block > 2^-32 I.
+N=128: exact objective coefficients, PSD rank 257, 33154 interpolation multipliers, sharp bound [-239, 169, 4], principal block > 2^-32 I.
+python3 -O -B verify.py 8 --psd dyadic
+N=256: exact objective coefficients, PSD rank 513, 131842 interpolation multipliers, sharp bound [577, -408, 4], principal block > 2^-32 I.
+
+python3 -B quadratic_seed.py
+Level 7, [1/128,127/128], 490 intervals, depth 18, squared scaled norm <= 994/1000.
+0.36369174607 < limiting quadratic ratio < 0.36369174609
+
+python make_certificate.py 7
+CLARABEL reported an accuracy warning. Exact multiplier and shifted-block checks followed.
+N=128, verified PSD rank 257, wrote level-7.json
+SHA-256 of archived level-7.json f9b65aa223786458b9ef2a1ed989a80a391c9de214408dd7e9aa650d225d7f24
+An independent generator run reproduced the archived certificate byte for byte.
+
+python make_certificate.py 8
+CLARABEL reported an accuracy warning. Exact multiplier and shifted-block checks followed.
+N=256, verified PSD rank 513, wrote level-8.json
+SHA-256 of archived level-8.json fe48ee27bed77ca95adde882eb1b850bf29e1d5049070b1da5164e2b3ef23926
+An independent generator run reproduced the archived certificate byte for byte.
+
+python3 -B quadratic_first.py
+Verified the two short endpoint forms, the 8-dimensional induction seed, and
+all 18 Bernstein matrices for gluing and termination, over Q(sqrt(2)).
+
+lake build
+'SilverDR.Lift.raised_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.lift_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.flat_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.flat_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+python3 -B tangent_witness.py --self-test
+Exact out-of-scope controls (epsilon, lifted excess): [1, 0, 8] [1, 0, 384] and [1, 0, 16] [5135, 0, 1898496]
+
+lake build
+'SilverDR.Lift.hinge_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+python3 -B tangent_witness.py --self-test
+Nonsilver prefix excess and realized objective excess: [1, 0, 1] [7, 0, 576]
+
+python3 -B trace_extrema.py --self-test
+Path extrema, cycle rejection and three sharp silver controls passed.
+Out-of-scope terminal and optimized prefix excesses: [5, 0, 18] [3, 0, 1]
+
+lake build
+'SilverDR.Lift.ray_recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+lake build
+'SilverDR.Lift.chord_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.envelope_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.conservative_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+python3 -B ray_return.py --self-test
+Silver control, nonsilver eight-query amplification, and incompatible rays checked exactly.
+
+lake build
+'SilverDR.Lift.radial_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.return_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.dyadic_square_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+python3 -B cone_return.py --self-test
+Two-generator interpolation, interior mixture rejection, noncommuting returns and the silver control passed.
+Changing the first step to 2 certifies a crossing at 8 queries (persistent lower bound).
+
+lake build
+'SilverDR.Lift.cone_return_persistence' does not depend on any axioms
+Build completed successfully.
+
+python3 -B shadow_hull.py --self-test
+The silver control, arbitrary comparator and invalid-hull rejection passed.
+Relaxation 12 gives exact scaled excess 155/16, including the comparison lift.
+
+lake build
+'SilverDR.Lift.hull_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.comparison_gradient_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.cone_ray_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+python3 -B first_query.py --self-test
+Exact scaled comparison excess 155/16 recovered for relaxation 12.
+Both proximal recurrences and the strict fixed-point excess verified at R = [32, 0, 1]
+The silver control and inconsistent-support rejection passed.
+
+lake build
+'SilverDR.Lift.first_query_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Lift.centered_time_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+2026-11-28  Conjecture 5.6 counterexamples
+
+python3 -B shifted_blocks.py certificates/counterexample.json
+gamma = 1, L = 9/5, unit initial radius, optimum and fixed point = 0
+2048 queries, 2047 exact silver updates, dimension 1539
+788 strict support tests after orthogonal block reduction
+Last objective gap [0.001095937172, 0.001095937173]
+Conjectured upper bound [0.000015395984, 0.000015395985]
+Ratio [71.183311469, 71.183311470]
+Every larger dyadic horizon admits an extension with a larger last objective gap.
+
+python3 -B replay_counterexample.py certificates/counterexample.json
+2048 queries, 10757122 ordered support pairs including the origin and diagonals
+71.183311469 <= actual ratio <= 71.183311470
+
+python3 -B shifted_blocks.py certificates/counterexample-1024.json
+gamma = 1, L = 9/5, unit initial radius, optimum and fixed point = 0
+1024 queries, 1023 exact silver updates, dimension 3999
+2192 strict support tests after orthogonal block reduction
+Last objective gap [0.003128802620, 0.003128802621]
+Conjectured upper bound [0.000037169194, 0.000037169195]
+Ratio [84.177303850, 84.177303851]
+Every larger dyadic horizon admits an extension with a larger last objective gap.
+
+python3 -B replay_counterexample.py certificates/counterexample-1024.json
+1024 queries, 2380034 ordered support pairs including the origin and diagonals
+84.177303850 <= actual ratio <= 84.177303851
+
+python3 -B shifted_blocks.py certificates/counterexample-unit.json
+gamma = 1, L = 1, unit initial radius, optimum and fixed point = 0
+2048 queries, 2047 exact silver updates, dimension 7967
+2482 strict support tests after orthogonal block reduction
+Last objective gap [0.000860210546, 0.000860210547]
+Conjectured upper bound [0.000015395984, 0.000015395985]
+Ratio [55.872395614, 55.872395615]
+Every larger dyadic horizon admits an extension with a larger last objective gap.
+
+python3 -B replay_counterexample.py certificates/counterexample-unit.json
+2048 queries, 9511426 ordered support pairs including the origin and diagonals
+55.872395614 <= actual ratio <= 55.872395615
+
+lake build
+'SilverDR.Counterexample.reconstruct_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Counterexample.first_supports' depends on axioms: [propext]
+'SilverDR.Counterexample.second_supports' depends on axioms: [propext]
+'SilverDR.Counterexample.ratio_gt_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Counterexample.local_support_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SilverDR.Counterexample.tail_conditions' depends on axioms: [propext]
+Build completed successfully.
+
+Certificate SHA-256
+31afd507f73d9d2697e4031112b4b3a39b90f2a8ba366b616a15c84dc9259dc4  certificates/counterexample-1024.json
+d3a3b2d7b5ecb13221a2786a8a5ee87355c8820155fd32a0e5f18576703ee767  certificates/counterexample-unit.json
+2655e2dc517c607a152979ad239bec09066a69017570b56bcf88db316b07c200  certificates/counterexample.json

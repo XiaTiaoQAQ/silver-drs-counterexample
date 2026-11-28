@@ -1,0 +1,15 @@
+{
+  "block_level": 2,
+  "doublings": 9,
+  "smoothness": "9/5",
+  "return_scale": "2/11",
+  "residual_fraction": "31/32",
+  "site_dimension": 3,
+  "coordinate_denominator": 65536,
+  "height_denominator": 100000,
+  "inner_states": [[[29804, 1327, 13142], [-13900, -824, 13499]], [[-3490, -25084, 662], [-13187, 2328, 2039]]],
+  "first_gradients": [[[1031, 6086, -1117], [82, -25, -1458]], [[43, 29, 71], [-224, 27, -244]], [[-287, -605, 531], [-3944, 332, -497]], [[52, 1, 223], [-311, 39, -450]]],
+  "terminal_gradient": [[-29, 72, -256], [-112, 11, 308]],
+  "first_heights": [48, 40, 3, 55, 1],
+  "second_heights": [16650, 3505, 2185, 9]
+}

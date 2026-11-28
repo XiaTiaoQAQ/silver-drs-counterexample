@@ -1,0 +1,387 @@
+\newpage
+\section{A quadratic first term and an arbitrary second term}
+\textbf{Theorem 4.} For every \(k\ge0\), (2) holds in finite dimension for
+every convex quadratic first term with \(0<\gamma L\le 2\sqrt2-1\) and every
+closed proper convex second term. Equality can be attained at every radius.
+
+Center as in Section 2 and write \(H\) for the normalized first Hessian.
+In each eigencoordinate let \(c=\lambda/(1+\lambda)\), where \(\lambda\)
+is its eigenvalue. Set \(p_i=cw_i\), \(d_i=x_i-y_i\),
+\(y_i=(1-c)w_i-d_i\) and \(q_i=d_i-cw_i\). In vector form
+\(q_i\in\partial g(y_i)\). The same nonnegative scalar multipliers will
+be applied to these vector support inequalities in all coordinates.
+
+\subhead{The weights.} In this proof index a block of \(n=2^k\) samples
+from 0. Its updates have lengths \(h_i\), and \(s=\rho^k\).
+The internal weights are the silver gradient-descent multipliers in [7, Prop.~5.3]. Their matrix \(B\) starts at the one-by-one zero matrix.
+To double the block, place \(B\) on the left diagonal block and \(\rho^2B\)
+on the right. Write \(m=n-1,\ e=2n-1\). For each \(j=0,\ldots,n-2\),
+add \(\rho h_j\) to entries \((m,n+j)\) and \((e,n+j)\).
+Add \(\rho\) at \((m,e)\) and \(s\) at \((e,m)\).
+The row sums minus column sums of \(B\) are
+\((h_0,\ldots,h_{n-2},1-s)\), by induction using \(\rho^2=2\rho+1\).
+For the block in use, adjoin a target row at the origin with weights
+\((h_0,\ldots,h_{n-2},s+1)\) and a zero source column there. Denote
+the resulting matrix by \(\Lambda\). The terminal excess of outgoing
+mass is \(2s\). Thus
+\(\sum\Lambda_{ij}\langle q_j,y_i-y_j\rangle\le-2s g(y_{n-1})\).
+
+For a scalar block write \(w,e,d\) for the first state, last state and
+last residual, respectively, and put \(y=(1-c)e-d,\ q=d-ce\). Define
+\[
+ U=\sum_{i<n-1}h_iq_i,\qquad
+ E=\sum_{ij}B_{ij}(y_i-y_j)q_j-\sum_{i<n-1}h_i y_iq_i .
+\]
+It suffices to prove the scalar inequality
+\[
+ J(c)=w^2/2+E-(s+1)yq-s\lambda y^2\ge0. \tag{14}
+\]
+Summing (14) and using the vector support inequality proves (2).
+
+\subhead{Only two eigenvalues need checking.} Fix the entire scalar
+sequence of states and residuals. The function \(J(c)\) is concave on
+\([0,1)\). Indeed, the coefficient of \(c^2\) in the sum of the support
+terms is \(\sum\Lambda_{ij}(w_i-w_j)w_j\), with \(w_\star=0\). Twice this
+number is \(-\sum\Lambda_{ij}(w_i-w_j)^2-2s e^2\).
+The second derivative of \(-s\lambda y^2\) equals
+\(2s e^2-2s d^2/(1-c)^3\). It is enough to check \(c=0\) and
+\(c=c_*=(2\sqrt2-1)/(2\sqrt2)=1-\sqrt2/4\).
+
+\newpage
+\subhead{Joining two halves.} Use \(M,z\) for the middle state and residual,
+\(y_m=(1-c)M-z,\ q_m=z-cM\); the right block starts at \(M-hz\) where
+\(h=1+s/\rho\). For the two children of mass \(s\) the definitions give
+\begin{align*}
+ U&=U_L+hq_m+U_R,\\
+ E&=E_L+\rho^2 E_R
+   +\rho(y_m+y)U_R+\rho(y_m-y)q+s(y-y_m)q_m-hy_mq_m. \tag{15}
+\end{align*}
+The two rows added at the join contribute
+\(-2\rho\sum_{i\in R,\,i\ne e} h_i y_iq_i\), which combines with the
+subtracted sum over the parent because \(1+2\rho=\rho^2\).
+At \(c=0\) we have \(q_i=d_i\), so \(U=w-e\). Substitution in (15), starting
+with \(s=1\), gives \(2E=e^2-w^2+(s^2-1)d^2\).
+Consequently \(2J(0)=(e-(s+1)d)^2\).
+
+For \(c=c_*\), put \(a=1-c\), \(V=w-e\), \(T=U+c(s-1)e\), and set
+\begin{align*}
+ K_s(w,e,d,U)={}&\left(-\tfrac4{25}+\tfrac{77}{100s}\right)V^2+
+ \left(\tfrac{s^2}{5}+\tfrac{53s}{20}\right)d^2+\tfrac7{25s}T^2
+ -\tfrac1{5s}VT+\tfrac3{10}dT-c(s-1)ed-aeU. \tag{16}
+\end{align*}
+We prove \(E\ge K_s\) for every \(k\ge3\). Translating every state by
+\(-e\) leaves every residual unchanged. The row and column sums of
+\(B\) give the exact identity
+\[
+ E=E_{\rm translated}-c(s-1)ed-aeU .
+\]
+Formula (16) has the same translation identity. Hence it is sufficient
+to check the seed and the join with final state zero. For \(k=3\) the
+eight free scalars are the first seven states and the terminal residual.
+The preceding residuals equal consecutive state differences divided by
+their step lengths. The leading principal minors of \(E-K_s\) are
+positive in these eight variables.
+
+For the join define the difference by replacing each child \(E\) on the
+right of (15) with its bound \(K_s\), and subtracting \(K_{\rho s}\) for the
+parent. Put \(t=s^{-1/2}\). At parent end state zero substitute
+\[
+ (w,d,U,M,z,U_R)=(W/t,\,tD,\,U'/t,\,tM',\,t^2 Z,\,R'/t).
+\]
+This produces a quadratic form in six independent real variables.
+For termination substitute \((w,e,d,U)=(W,tE',t^2D,U'/t)\) into
+\(w^2/2+K_s-(s+1)yq-s(2\sqrt2-1)y^2\). This gives a second form
+in four variables. Both are positive definite for \(0\le t\le27/100\).
+
+\subhead{Exact checks on the continuum.} The checker
+\texttt{quadratic\_first.py} expands the two forms as Laurent polynomials
+over \(\mathbb Q(\sqrt2)\), checks that all exponents lie between 0 and 8,
+and constructs the nine degree-eight Bernstein coefficient matrices for
+each form on \([0,27/100]\). For \(A(t)=\sum_i A_i t^i\), coefficient \(j\)
+is \(\sum_{i=0}^j A_i(27/100)^i\binom ji/\binom8i\).
+All 18 matrices have positive leading principal minors. The Bernstein basis
+is nonnegative and sums to one on this interval. Since
+\((27/100)^2\rho^3>1\), the same check covers every join and terminal test
+from \(k=3\) onwards. The checker directly verifies (14) for \(k=1,2\)
+at \(c_*\). Proposition 1 covers \(k=0\). The example in Section 11 gives
+equality. The flat join and terminal identities are also checked in \texttt{SilverLift.lean}. This proves Theorem 4.\qedmark
+
+\newpage
+\section{Testing a trajectory against an arbitrary comparison point}
+\textbf{Proposition 4.} Fix any nonnegative finite schedule with
+\(s=1+\sum_i h_i\). The normalized fixed-point objective bound with
+denominator \(4s\), in every finite dimension, is equivalent to
+\[
+ F(y^N)-F(a)\le \frac{\|w^1-a-\nabla f(a)\|^2}{4s}
+ \qquad (a\in\operatorname{dom}g). \tag{17}
+\]
+The trajectory in (17) may come from a pair with no minimizer.
+The equivalence preserves the cap on the smoothness of the first
+term. If that term is quadratic, it stays quadratic under the lift.
+In particular Theorem 4 proves (17) for every convex quadratic first
+term and every dyadic silver schedule in the conjectured parameter range.
+
+\subhead{Proof.} Taking \(a=x^\star\) gives the fixed-point bound.
+For the converse write \(p=\nabla f(a)\) and translate the first term
+and tilt the second term by opposite affine functions as in Section 2,
+using \(a,p\) in place of \(x^\star,p^\star\). Denote the two new functions
+by \(f_0,g_0\). Then \(f_0(0)=g_0(0)=0\), \(f_0\ge0\), and the new
+initial point is \(w_0=w^1-a-p\).
+Write \(H_i=\sum_{j<i}h_j\). On one extra real coordinate use
+\[
+ \widetilde f(z,t)=f_0(z),\qquad
+ \widetilde g(z,t)=\max\{0,g_0(z)+bt\},\qquad
+ \widetilde w^1=(w_0,2sb).
+\]
+The lifted objective is nonnegative with value zero at the origin,
+and \((0,0)\) is a fixed point. Choose \(b>0\) such that
+\(s b^2>\max_i(-g_0(y^i-a))\). All values in this finite maximum are
+real. In the lifted trajectory the first shadow has height \((2s-H_i)b\)
+and the second has height \((2s-H_i-1)b\). The latter is at least \(sb\).
+At the proposed second shadow the affine-in-height branch is active,
+and the original subgradient paired with \(b\) satisfies the proximal
+optimality condition. The update subtracts \(h_i b\) from the height,
+proving the claim at every query. At the last shadow the objective
+increases by \(s b^2\) relative to the translated objective, while the
+squared initial radius divided by \(4s\) increases by the same amount.
+The signed violation in (17) is therefore preserved exactly. The active supporting plane, finite-height recursion and terminal cancellation are checked in \texttt{SilverLift.lean}.\qedmark
+
+For example, choosing \(a=x^1\) in (17) whenever \(x^1\in\operatorname{dom}g\)
+gives the necessary block descent inequality \(F(y^N)\le F(x^1)\).
+A strict violation of (17) immediately provides functions, iterates and
+a true minimizer violating the original claim at the same horizon.
+
+\subhead{An obstruction to reusing the quadratic weights.} Let
+\(f(z)=L\max\{z,0\}^2/2\) with any \(L>0\), and \(c=L/(1+L)\).
+Set the states to \((1,0,-4,0,\ldots,0)\), with terminal residual zero.
+Then \(p_i=c\max\{w_i,0\}\). Compute the other residuals from the updates
+and set \(y_i=w_i-p_i-d_i,\ q_i=d_i-p_i\). For every \(k\ge2\), the
+leftover in the weighted estimate of Theorem 4 is exactly
+\[
+ \tfrac12+\sum_{ij}\Lambda_{ij}(y_i-y_j)q_j-2\rho^k f(y_e)
+       =(2-\rho)c-\rho c^2<0 .
+\]
+Only columns 0, 1 and 2 contribute. Their contributions stay the same
+upon doubling because all added middle and end slopes vanish. The
+four-sample identity is checked in \texttt{SilverLift.lean}. These
+putative second slopes have \(y_1=-2<y_2=-4+2\sqrt2\) and
+\(q_1=2>q_2=-2\sqrt2\), so they cannot come from any convex second
+term. Additional second-term support inequalities are required to
+extend this particular weighted proof.
+
+\newpage
+\section{An exact test at the affine equality trajectory}
+Normalize \(\gamma=1\). Fix a positive schedule of \(n-1\) updates, including
+the empty list. Put \(s=1+\sum h_i\), \(T_i=2-(\sum_{j<i}h_j)/s\) and
+\(S_i=T_i-1/s\). Index queries from \(0\) to \(e=n-1\), so \(S_e=1\).
+The following test makes no regularity assumption beyond convex smooth
+interpolation for the first term and convex interpolation for the second.
+
+Choose transverse vectors \(W_0,p_i,q_i\), set \(X_i=W_i-p_i\),
+\(Y_i=W_i-2p_i-q_i\), and update \(W_{i+1}=W_i-h_i(p_i+q_i)\).
+Use two lists of triples \((t,z,u)\). For the first function take
+\((T_i,X_i,p_i)\) and one extra point \((1,Y_e,d)\), with \(d\) free.
+For the second take \((S_i,Y_i,q_i)\). Adjoin the triple \((0,0,0)\)
+at the origin of each list. Assign a value and an axial slope to each
+point, denoted by \((A_i,\alpha_i)\) for the first list and
+\((B_i,\beta_i)\) for the second. Both numbers at each origin are zero.
+Within each list require, writing \((a,b)\) for its values and slopes,
+\[
+ a_i-a_j\ \ge\ b_j(t_i-t_j)+\langle u_j,z_i-z_j\rangle+
+                            c\|u_i-u_j\|^2 . \tag{18}
+\]
+Here \(c=1/(2L)\) for the first list and zero for the second. Use all
+ordered pairs except those sourced at the second list's origin. Write
+\(A_y\) for the first list's extra value. Define
+\[
+ D=A_y+B_e-\frac{\sum_{i<e}h_i(\alpha_i+\beta_i)+2\alpha_e+\beta_e}{s}
+       -\frac{\|W_0\|^2}{4s}. \tag{19}
+\]
+
+\textbf{Proposition 5.} At any prescribed smoothness cap \(L>0\), there is
+a strict violation of the fixed-point objective bound if and only if (18)
+admits \(D>0\). One may fix \(W_0=0\). Every strict feasible witness then gives
+a genuine violation with initial radius exactly 2, arbitrarily close in all
+sample points to the one-dimensional affine equality trajectory.
+
+\subhead{Proof.} An original violating trajectory gives (18) with its
+own transverse data and values and all axial slopes zero. For any vector
+\(v\), replace \(W_0\) by \(W_0-2v\) and every sampled transverse point
+by \(z-tv\). Keep first gradients and values and add \(\langle p,v\rangle\)
+to their axial slopes. On the second list, away from the origin, use
+\[
+ q'=q-v/s,\qquad \beta'=\beta+\langle q,v\rangle-\|v\|^2/s,\qquad
+ B'=B-\langle v,z\rangle/s .
+\]
+These data obey the transverse updates. Substitution preserves every
+gap in (18), including those targeting the origin. It preserves (19)
+because \(\sum_{i<e}h_i(p_i+q_i)+2p_e+q_e=W_0-Y_e\). Set \(v=W_0/2\).
+
+In both lists now add \(\delta t^2/2\) to each value and \(\delta t\)
+to each axial slope. For small enough \(\delta>0\), (19) stays positive.
+Every gap at distinct points in (18) increases by \(\delta(t_i-t_j)^2/2>0\)
+since times within each list are distinct. To realize the perturbed lists,
+take \(w^1=(2,0)\) and prescribe slopes
+\((\varepsilon^2\alpha_i,\varepsilon p_i)\) and
+\((1/s+\varepsilon^2\beta_i,\varepsilon q_i)\) at the two proximal points.
+Use the same first-slope rule at the terminal extra point, and zero
+slopes at the two origins. The exact updates give transverse coordinates
+\(\varepsilon z_i\) and heights \(t_i+\varepsilon^2 l_i\), with \(l_i\)
+independent of \(\varepsilon\). Give each first sample value
+\(\varepsilon^2 A_i\), and each second sample value equal to its height
+divided by \(s\) plus \(\varepsilon^2 B_i\). Each active interpolation gap
+divided by \(\varepsilon^2\) is the strict gap (18) plus
+\(O(\varepsilon^2)\). At a nonzero second sample the support inequality
+from the zero slope at the origin has positive constant term \(S_i/s\).
+All finitely many interpolation conditions therefore hold for sufficiently
+small \(\varepsilon>0\). Smooth convex interpolation [5] and a maximum
+of affine supports for the second term realize the prescribed samples,
+a common minimizer at the origin and the stated proximal steps.
+The signed violation is exactly \(\varepsilon^2D>0\), by the height
+recursion.\qedmark
+
+The program \texttt{tangent\_witness.py} applies the shear, makes the gaps
+strict and checks the original interpolation inequalities, all proximal
+equations and the terminal excess using arithmetic in \(\mathbb Q(\sqrt2)\).
+Positive controls use an excessive smoothness cap or a nonsilver schedule.
+\newpage
+\section{A short prefix that would disprove the asymptotic bound}
+Fix the first \(m\) silver updates. Their lengths \(h_0,\ldots,h_{m-1}\) are the same in every sufficiently long dyadic run. Keep the normalized conventions of
+Section 2 and write \(w_0\) for the initial point.
+
+\textbf{Proposition 6.} A strict violation of the following prefix
+inequality, at any admissible smoothness cap \(L\), implies violations of
+Conjecture 5.6 at every sufficiently large dyadic horizon:
+\[
+ 2\sum_{i<m}h_i\left(f^*(p_i)-\frac{\|p_i\|^2}{2L}+g^*(q_i)\right)
+       \ \le\ \|w_0\|^2 . \tag{20}
+\]
+The instances at the different horizons may depend on the horizon.
+The conjugate costs in (20) can all be evaluated from the prefix samples.
+
+\subhead{Escape along a ray.} First suppose two centered functions vanish
+on \(tu\) for every \(t\ge0\), where \(\|u\|=1\). Suppose their prefix ends
+with projection \(a=\langle u,w_m\rangle>\|w_0\|\).
+Set \(H=\sum_{i<m}h_i\), \(s=\rho^k\), and
+\(b=a/[2(s-H)]\) for a horizon with \(2^k>m\). Keep the first function
+and replace the second by \(g_b(z)=\max\{0,g(z)+b\langle u,z\rangle\}\).
+The origin remains a common minimizer. Write \(a_b\) for the new projection
+at the end of the same prefix. Then \(a_b\to a\) as \(b\downarrow0\).
+Indeed \(|g_b(z)-g(z)|\le b\|z\|\) on its domain and the proximal
+minimizers stay bounded at bounded inputs, by comparison to zero and
+nonnegativity. Strong convexity of the proximal objective gives convergence
+of its minimizers. Nonexpansiveness allows the input to move at each of
+the finitely many prefix queries.
+
+Every first gradient has projection on \(u\) at most zero, and every
+second subgradient has projection at most \(b\), by supporting inequalities
+against \(tu\) as \(t\to\infty\). Along the remaining updates we therefore
+have \(\langle u,y^N\rangle\ge a_b-(s-H)b\), including the terminal query.
+The objective is at least \(b\langle u,y^N\rangle\). Thus the lower limit
+of \(4sF_b(y^N)\) is at least \(a^2>\|w_0\|^2\).
+
+\subhead{Creating the escaping prefix.} Put
+\(a_i=f^*(p_i)-\|p_i\|^2/(2L)\), \(b_i=g^*(q_i)\), and adjoin
+the zero slope with zero cost to each list. Both costs are nonnegative,
+by centered smooth convex interpolation and convex support. With one new
+coordinate and any \(R>0\) set
+\[
+ H_R(t,z)=\max_j\{\langle p_j,z\rangle-a_jt/R\},\qquad
+ K_R(t,z)=\max_j\{\langle q_j,z\rangle-b_jt/R\}.
+\]
+Use \(f_R=(H_R)_{1/L}\), the ordinary joint Moreau envelope with parameter
+\(1/L\), and \(g_R=K_R\), starting from \((R,w_0)\). Both terms vanish
+on the positive vertical ray. On the slice \(t=R\), the plane with slope
+\(p_i\) is active at \(x_i-p_i/L\), by smooth interpolation, and the
+\(q_i\) plane is active at \(y_i\). For a fixed prefix the axial heights
+are \(R+O(R^{-1})\), since the axial components of all slopes are bounded
+by \(\max_j(a_j+b_j)/R\).
+
+The horizontal iterates converge to the prescribed prefix as \(R\to\infty\).
+To see this, the first subgradient of \(H_R\) is evaluated at the first
+shadow minus that subgradient divided by \(L\). At the second shadow use
+a subgradient of \(K_R\). Each is a convex combination of active plane
+slopes from a fixed finite list. In any subsequential limit the supporting
+planes remain active on the limiting slice \(t/R=1\). The horizontal
+optimality equations thus recover the unique original proximal points
+at each step, inductively. The first limiting average of the plane costs
+at query \(i\) must equal \(a_i\): all its active planes have the same
+value at \(x_i-p_i/L\), and their mean slope is \(p_i\). The second
+limiting average equals \(b_i\) by the same argument. Consequently
+the final axial projection is
+\[
+ R+R^{-1}\sum_{i<m}h_i(a_i+b_i)+o(R^{-1}).
+\]
+If (20) fails, this exceeds \(\sqrt{R^2+\|w_0\|^2}\) for sufficiently
+large finite \(R\). The ray argument applies with this \(R\) fixed.\qedmark
+
+The prefix mode of \texttt{tangent\_witness.py} checks all samples and the strict sign in (20) exactly.
+
+\newpage
+\section{Which functions give the largest error on a given trace?}
+For a centered trajectory, the queried gradients determine the iterates.
+The values can vary while every proximal output stays fixed. Here we
+apply smooth convex interpolation~[5,8] and the path formulation of
+the difference constraints (also used for gradient descent in [9]) to
+the two DRS terms.
+
+For one list of points and slopes \((z_i,u_i)\), include \((0,0)\) as
+vertex \(\star\). Use directed edge weights
+\[
+ b_{ji}=\langle u_j,z_i-z_j\rangle+c\|u_i-u_j\|^2,\qquad
+ c=1/(2L) \text{ for } f,\quad c=0 \text{ for }g.
+\]
+Write \(P(i,j)\) for the largest sum of edge weights along a path from
+\(i\) to \(j\), allowing the empty path. The data are interpolable exactly
+when every directed cycle has nonpositive weight. In that case the
+componentwise smallest and largest sampled values, with value zero at
+the origin, are attained by
+\[
+ v_i^-=P(\star,i),\qquad v_i^+=-P(i,\star). \tag{21}
+\]
+Indeed, the interpolation inequalities sum along paths. Appending an
+edge to a maximizing path gives feasibility for each of the two value
+assignments. A maximizing path can be taken simple after deleting
+cycles. The finite interpolation theorem~[5] realizes both assignments.
+
+\textbf{Corollary 7.} Fix both lists of DRS query gradients and the
+initial state. Apply (21) to the first proximal points \(x_i\) and to
+the second proximal points \(y_i\) separately. Over all centered
+objectives realizing these data, the greatest possible terminal value
+is
+\[
+ g_e^+ + \max_t\min_{i\in\{\star,0,\ldots,e\}}
+ \left(f_i^++\langle t,y_e-x_i\rangle-
+                      \frac{\|t-p_i\|^2}{2L}\right). \tag{22}
+\]
+For the prefix criterion (20), substituting the lower values \(f_i^-,g_i^-\)
+gives the largest possible left side.
+
+\emph{Proof.} A smooth interpolant with gradient \(t\) at \(y_e\) obeys
+each upper bound inside (22). To attain the maximum let
+\[
+ f_+(y)=\sup_t\left\{\langle t,y\rangle-\frac{\|t\|^2}{2L}
+ -\max_i\left(\langle t,x_i-p_i/L\rangle-f_i^+
+                          +\frac{\|p_i\|^2}{2L}\right)\right\}.
+\]
+The function in the conjugate is \(1/L\)-strongly convex, finite and
+coercive. At \(t=p_i\) plane \(i\) is active by interpolation, so its
+subgradient after adding the quadratic contains \(x_i\). Hence
+\(f_+(x_i)=f_i^+\) and \(\nabla f_+(x_i)=p_i\), including at the origin.
+Expanding the squares gives (22), and the maximum is attained.
+A maximum of supporting planes realizes the second values.
+In (20) every queried value has a negative coefficient, so the two
+simultaneous minima in (21) attain its maximum.\qedmark
+
+\subhead{The converse ray test.} For a fixed prefix, existence of a
+strict violation of (20) is also necessary for existence of an escaping
+zero ray as in Proposition 6 (the instances can differ). Put
+\(S=\sum h_i(p_i+q_i)=w_0-w_m\) and let \(C\) denote the sum in (20)
+without its factor two. If \(a=\langle w_m,u\rangle>\|w_0\|\), recenter
+at \(au\). This is a common minimizer with vanishing first gradient.
+The new signed excess is
+\[
+ 2(C-\langle S,au\rangle)-\|w_0-au\|^2
+       =2C+a^2-\|w_0\|^2>0,
+\]
+since \(C\ge0\). Proposition 6 proves the reverse implication.

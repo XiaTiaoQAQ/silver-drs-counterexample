@@ -1,0 +1,52 @@
+name: Verify Counterexamples & Certificates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  python-exact-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify all three counterexamples in exact Q(sqrt(2))
+        run: |
+          python3 -B shifted_blocks.py certificates/counterexample.json
+          python3 -B shifted_blocks.py certificates/counterexample-1024.json
+          python3 -B shifted_blocks.py certificates/counterexample-unit.json
+
+      - name: Independent outward-rounded ambient-coordinate replay (all 3 counterexamples)
+        run: |
+          python3 -B replay_counterexample.py certificates/counterexample.json
+          python3 -B replay_counterexample.py certificates/counterexample-1024.json
+          python3 -B replay_counterexample.py certificates/counterexample-unit.json
+
+      - name: Verify positive certificates (N = 2..32) and all-horizon quadratic & structural checks
+        run: |
+          python3 -O -B verify.py 1 2 3 4 5
+          python3 -O -B verify.py 1 2 3 4 5 --psd dyadic
+          python3 -B quadratic_first.py
+          python3 -B quadratic_seed.py
+          python3 -B tangent_witness.py --self-test
+          python3 -B trace_extrema.py --self-test
+          python3 -B ray_return.py --self-test
+          python3 -B cone_return.py --self-test
+          python3 -B shadow_hull.py --self-test
+          python3 -B first_query.py --self-test
+          python3 -B simplex_witness.py --self-test
+
+      - name: Check Lean sources for sorry / admit / axiom / native_decide
+        run: |
+          if grep -rnE '\b(sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial)\b' *.lean; then
+            echo "Forbidden Lean keyword found!"
+            exit 1
+          fi
+          echo "All 8 Lean 4.14.0 modules are pure-kernel (0 sorry, 0 custom axioms, 0 native_decide)."

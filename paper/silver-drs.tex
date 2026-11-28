@@ -1,0 +1,956 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,xcolor,hyperref}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{linkblue}{HTML}{0F4C81}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={Silver-relaxed Douglas--Rachford splitting: a counterexample and sharp last-shadow bounds},
+  pdfauthor={Yifan Wang (XiaTiaoQAQ)},
+  pdfsubject={Disproof of Conjecture 5.6 of Abbaszadehpeivasti and Zamani and Sharp Positive Subclasses}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\qedmark}{\hfill\(\square\)}
+\newcommand{\subhead}[1]{\smallskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{.32em}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Silver-relaxed Douglas--Rachford splitting\\[2pt]
+A counterexample and sharp last-shadow bounds}\\[8pt]
+{\large Yifan Wang\footnote{Email: \href{mailto:wangyifan@404.fan}{\texttt{wangyifan@404.fan}} \(\cdot\) GitHub: \href{https://github.com/XiaTiaoQAQ/silver-drs-counterexample}{\texttt{XiaTiaoQAQ/silver-drs-counterexample}}.}}\\[4pt]
+{\small Research manuscript \(\cdot\) November 28, 2026}
+\end{center}
+
+\textbf{Abstract.} We disprove Conjecture 5.6 of Abbaszadehpeivasti and Zamani on the last primal objective of silver-relaxed Douglas--Rachford splitting. At \(N=2048\), a convex \(9/5\)-smooth first term and a finite polyhedral second term give more than 71 times the proposed bound with \(\gamma=1\). A second counterexample has \(\gamma L=1\), and another already fails at \(N=1024\). An explicit four-query block replicated on consecutive coordinate subspaces gives counterexamples at all larger dyadic horizons. The integer data and the realization as two fixed convex functions are included. On the positive side, we certify the sharp bound up to \(N=64\) throughout the conjectured interval, and up to 128 and 256 on smaller intervals. We prove it at every dyadic horizon for an arbitrary quadratic first term and any closed proper convex second term, and for nonlinear pairs with a conservative splitting residual. We also characterize the one-query smoothness threshold, prove a polyhedral reduction, and compare silver and constant relaxation.
+
+\section{Problem and results}
+Let \(f:\R^d\to\R\) be convex with \(L\)-Lipschitz gradient, let
+\(g:\R^d\to\R\cup\{+\infty\}\) be proper, closed and convex, and let
+\(x^\star\) minimize \(F=f+g\). For \(\gamma>0\), set
+\(w^\star=x^\star+\gamma\nabla f(x^\star)\). Starting at \(w^1\), compute
+\begin{equation}
+x^i=\prox_{\gamma f}(w^i),\qquad y^i=\prox_{\gamma g}(2x^i-w^i),\qquad
+w^{i+1}=w^i+h_i(y^i-x^i).
+\end{equation}
+Here \(\prox_{\gamma f}(w)\) minimizes \(f(z)+\norm{z-w}^2/(2\gamma)\).
+Write \(\rho=1+\sqrt2\), \(\pi_0=()\), and let
+\(\pi_{k+1}=(\pi_k,1+\rho^{k-1},\pi_k)\). The \(N-1=2^k-1\) updates
+use \(\pi_k\). A final pair of proximal evaluations gives \(y^N\).
+In particular \(N\) counts pairs of evaluations. Induction gives
+\(1+\sum_{h\in\pi_k}h=\rho^k\).
+
+\textbf{Theorem 1.} The bound
+\begin{equation}
+F(y^N)-F(x^\star)\ \le\ \frac{\norm{w^1-w^\star}^2}{4\gamma\rho^k}
+\end{equation}
+holds in each of the following ranges.
+\begin{enumerate}
+\item[(a)] Every \(k\ge0\), for \(d=1\), or if \(f\) and \(g\) are separable
+in the same orthonormal coordinates, with \(0<\gamma L\le2\).
+\item[(b)] Every \(k\ge0\), for any convex quadratic \(f\) with
+\(0<\gamma L\le1\) and any \(g\) as above.
+\item[(c)] \(k\in\{1,2,3,4,5\}\), for every pair \(f,g\) with
+\(0<\gamma L\le2\), and \(k=6\) for every pair with
+\(0<\gamma L\le2\sqrt2-1\), \(k=7\) for \(0<\gamma L\le17/16\), and \(k=8\) for \(0<\gamma L\le1/16\), in every finite dimension.
+\item[(d)] Every \(k\ge0\), for any smooth convex \(f\) with \(0<\gamma L\le2\)
+when \(g(z)=\kappa_0\norm z^2/2+\ip cz+c_0\) with \(\kappa_0\ge0\).
+\item[(e)] Every \(k\ge0\), for any quadratic \(f\) with
+\(I\preceq\gamma\nabla^2 f\preceq 2I\) and any closed proper convex \(g\).
+\item[(f)] Every \(k\ge1\), for a \(\mu\)-strongly convex \(f\) with
+\(\gamma\mu\ge1/3\), \(\gamma L\le2\sqrt2-1\), and any such \(g\).
+\end{enumerate}
+In (a)--(c) the supremum equals the right-hand side at any prescribed initial
+radius. For (b) we also obtain a Hessian-dependent bound in (7).
+Theorem 4 below covers every quadratic first term throughout the conjectured interval with an arbitrary second term. The universal claim for all pairs and all \(k\) in [1] fails. The four-query construction at the end gives explicit counterexamples inside the proposed interval.
+
+\newpage
+\section{A terminal estimate and the scalar case}
+\subhead{Centering.} Put \(p^\star=\nabla f(x^\star)\). Replacing the two
+terms by
+\[
+\hat f(z)=\gamma[f(x^\star+z)-f(x^\star)-\ip{p^\star}z],\qquad
+\hat g(z)=\gamma[g(x^\star+z)-g(x^\star)+\ip{p^\star}z]
+\]
+translates \(x,y\) by \(x^\star\) and \(w\) by \(w^\star\), and gives (1)
+with parameter one. The normalized optimal values and optimal slopes are zero.
+Its objective gap is \(\gamma\) times the original gap. Work in these coordinates.
+
+\subhead{Silver gradient descent.} Suppose \(P\) is convex and 1-smooth,
+\(P(0)=\min P=0\), and \(z^{i+1}=z^i-h_i\nabla P(z^i)\).
+Let \(s=\rho^k,\ v=z^N,\ u=\nabla P(v),\ G=P(v)\).
+The established silver composability inequality~[2,3] gives
+\[
+ \norm{z^1}^2\ \ge\ \norm v^2+s(s-1)\norm u^2+2(s-1)G.
+\]
+Smooth convex interpolation gives \(G\le\ip uv-\norm u^2/2\).
+Subtract \(4s(G-\norm u^2/2)\) from the right-hand side and apply this
+inequality. The result is at least \(\norm{v-(s+1)u}^2\). Hence
+\begin{equation}
+ P(z^N)-\tfrac12\norm{\nabla P(z^N)}^2\le \norm{z^1}^2/(4s).
+\end{equation}
+For \(k=0\) the composability inequality is an equality.
+
+\subhead{Proof of Theorem 1(a).} On the line, write \(x(w)=\prox_f(w)\),
+\(y(w)=\prox_g(2x(w)-w)\), \(d(w)=x(w)-y(w)\).
+With \(R_f=2\prox_f-I\) and \(R_g=2\prox_g-I\), we have
+\(d=(I-R_gR_f)/2\). Both reflected proximal maps are 1-Lipschitz.
+In one dimension this implies \(0\le d(v)-d(u)\le v-u\) for \(u<v\).
+Thus \(P(w)=\int_0^w d(t)\,dt\) is convex and 1-smooth with \(P'(w)=d(w)\),
+\(d(0)=0\). The update in (1) is gradient descent on \(P\).
+
+We claim \(F(y(w))\le P(w)-d(w)^2/2\). All the curves \(x,y,d\) are
+locally Lipschitz. To see that \(g(y(w))\) is locally Lipschitz as well, observe that the continuous
+\(q(w)=2x(w)-w-y(w)\in\partial g(y(w))\) is locally bounded, and the
+two support inequalities at any two inputs bound the difference of the values.
+Those inequalities also give \((g\circ y)'=q\,y'\) wherever \(y'\) exists.
+Put \(a=x'(w)\), \(b=y'(w)\) at a common differentiability point.
+Since \(w=x+f'(x)\) and \(f'\) has slopes in \([0,2]\), \(1/3\le a\le1\).
+Monotonicity and nonexpansiveness of \(\prox_g\) put \(b\) between \(0\)
+and \(2a-1\), in either order. Write \(f'(x)-f'(y)=\ell d\) with
+\(0\le\ell\le2\), taking \(\ell=0\) when \(d=0\). Then \(q=d-f'(x)\) and
+\begin{equation}
+ \big[P-d^2/2-F(y)\big]'=d(1-a+\ell b).
+\end{equation}
+For \(b\ge0\) the parenthesis is nonnegative. For \(b<0\) it is at least
+\(1-a+2b\ge3a-1\ge0\). Since \(d\) has the sign of \(w\) or is zero,
+integration on either side of zero gives the claim. Apply (3).
+For jointly separable objectives each coordinate follows (1) with the same
+schedule. Summing the scalar inequalities gives (2).\qedmark
+
+\newpage
+\section{The sharp parameter range for one proximal pair}
+The silver conjecture starts at \(k=1\). Separately, the one-query bound
+appears in Conjecture~5.1 of [1] at \(N=1\), and is a possible base case
+for a proof by composition.
+
+\subhead{Proposition 1.} For all admissible pairs with normalized
+smoothness at most \(L\), the first shadow satisfies
+\(F(y)\le\norm w^2/4\) if and only if \(L\le 2\sqrt2-1\) (for \(L>0\)).
+The factor \(1/4\) is attained below and at the threshold.
+
+\emph{Upper bound.} Write \(x=\prox_f(w)\), \(p=\nabla f(x)\),
+\(t=\nabla f(y)\), so \(w=x+p\) and \(x-p-y\in\partial g(y)\).
+Let \(D=\norm{x+p}^2/4-f(y)-g(y)\), in the centered coordinates of
+Section 2. Convex support gives \(G=\ip{x-p-y}y-g(y)\ge0\).
+For \(a,b\in\{0,x,y\}\), let
+\[
+ I_{ab}=2L\bigl(f(a)-f(b)-\ip{\nabla f(b)}{a-b}\bigr)
+             -\norm{\nabla f(a)-\nabla f(b)}^2\ge0 .
+\]
+Direct expansion gives the following identity, with \(u=2y-x+p-t\) and
+\(v=(2-L)t+(L-1)p\):
+\begin{align*}
+ 4L(2-L)D
+   &=(2-L)\bigl(4LG+I_{0y}+I_{xy}+2I_{0x}+I_{x0}+L\norm u^2\bigr)\\
+   &\qquad+\norm v^2+(7-2L-L^2)\norm p^2 .
+\end{align*}
+All terms are nonnegative for \(0<L\le 2\sqrt2-1\). The equality example
+is \(f=0,\ g(z)=|z|/2,\ w=1\).
+
+\emph{Necessity.} For any larger smoothness cap, choose
+\(2\sqrt2-1<\ell\le\min(L,2)\). In two dimensions take
+\(f(z)=\ell z_1^2/2\) and let \(g\) be the indicator of a line
+spanned by the unit vector \(v=(\sqrt b,\sqrt{1-b})\), where
+\(b=(1+\ell)^2/(8\ell)\in(0,1)\).
+The first reflected proximal map has matrix
+\(A=\operatorname{diag}((1-\ell)/(1+\ell),1)\).
+At the unit input \(w=Av/\norm{Av}\), the second shadow is
+\(y=v\ip{Av}w\), and hence
+\[
+ F(y)=\tfrac{\ell b}{2}\norm{Av}^2
+      =\tfrac{\ell b}{2}\left(1-\tfrac{4\ell b}{(1+\ell)^2}\right)
+      =\tfrac{(1+\ell)^2}{32}>\tfrac14 .
+\]
+This endpoint calculation makes no assertion about the largest possible
+smoothness at later horizons.\qedmark
+
+\newpage
+\section{A strongly convex first term and a general second term}
+\subhead{Proof of Theorem 1(f).} In centered coordinates let \(D=R_g R_f\).
+We first show that \(\norm{D(w)}\le\norm w/2\).
+The normalized first term is \(1/3\)-strongly convex and its smooth upper
+model holds with constant three. Thus
+\(\phi(x)=f(x)-\norm x^2/6\) is convex and satisfies the smooth upper model
+with constant \(8/3\). Adding the two smooth interpolation inequalities for
+\(\phi\) at \(0,x\), and writing \(p=\nabla f(x)\), gives
+\[
+ \norm{p-x/3}^2\le\tfrac{8}{3}\ip{p-x/3}x,
+ \qquad 3(\norm x^2+\norm p^2)\le10\ip xp .
+\]
+Since \(w=x+p\), this is \(\norm{R_f(w)}=\norm{x-p}\le\norm w/2\).
+The second reflection is nonexpansive and fixes the centered optimum.
+
+Write \(m(h)=|1-h/2|+h/4\). The relaxed update is
+\((1-h/2)w+(h/2)D(w)\), so its norm is bounded by \(m(h)\norm w\).
+Let \(P_k=\prod_{h\in\pi_k}m(h)\) and \(Q_k=\rho^kP_k\).
+The recursion for the steps gives \(P_{k+1}=P_k^2 m(1+\rho^{k-1})\).
+For \(k\ge1\) the middle step is at least two, so
+\(m(1+\rho^{k-1})\le\rho^{k-1}\) and \(Q_{k+1}\le Q_k^2\).
+Evaluating the seven factors in \(\pi_3\) gives
+\[
+ P_3=\frac{-206+195\sqrt2}{1024},\qquad
+ \rho^{-3}-P_3=\frac{-6962+4925\sqrt2}{1024}>0 .
+\]
+The sign follows by squaring the two positive integers in the comparison.
+Therefore \(Q_k\le Q_3^{2^{k-3}}\le1\) for every \(k\ge3\).
+Apply Proposition 1 with input \(w^N\), and then the distance estimate.
+Restoring the units yields
+\[
+ F(y^N)-F(x^\star)\le
+ \frac{Q_3^{2^{k-2}}\norm{w^1-w^\star}^2}{4\gamma\rho^{2k}}
+ \le\frac{\norm{w^1-w^\star}^2}{4\gamma\rho^{2k}}\qquad(k\ge3).
+\]
+For \(k=1,2\) use the general finite certificates in (c). This proves (f).
+The same argument after the first paragraph applies whenever the composition
+of the two reflections contracts distances to the fixed point by a factor at
+most \(1/2\). For example, it also applies if the normalized second term is
+smooth, with curvature between \(1/3\) and three, and the normalized first
+term obeys the one-query smoothness threshold.\qedmark
+
+\newpage
+\section{A quadratic first term}
+Let \(H\) denote the Hessian of the normalized quadratic, so \(0\preceq
+H\preceq I\). After centering we have \(f(x)=\ip{x}{Hx}/2\).
+Motivated by the Douglas--Rachford envelope~[4], introduce the symmetric,
+mutually commuting matrices
+\[
+ A=(I+H)^{-1},\qquad R=2A-I=(I-H)(I+H)^{-1},\qquad B=R^{1/2}.
+\]
+In particular \(0\preceq R\preceq I\). Set \(z=Bw\), and define
+\begin{equation}
+ \psi=(g+\norm{\cdot}^2/2)^*,\qquad
+ P(z)=\tfrac12\ip z{Az}-\psi(Bz).
+\end{equation}
+By strong convexity in the conjugate definition, \(\psi\) is convex and
+1-smooth with \(\nabla\psi=\prox_g\). For \(\delta=z'-z\), the error in
+linearizing \(P\) is between
+\(\ip{\delta}{(A-R)\delta}/2\) and \(\ip{\delta}{A\delta}/2\).
+Here \(A-R=I-A\succeq0\) and \(A\preceq I\). Hence \(P\) is convex and
+1-smooth. The centering gives \(P(0)=0\), \(\nabla P(0)=0\).
+
+The shadows at \(w\) are \(x=Aw\), \(y=\prox_g(Bz)\).
+Writing \(d=x-y\), we have \(\nabla P(z)=Az-By=Bd\). Therefore
+\(z^{i+1}=z^i-h_i\nabla P(z^i)\), including when \(R\) is singular.
+To relate the two objectives, conjugacy at \(y\) gives
+\(\psi(Bz)=\ip{Rw}y-g(y)-\norm y^2/2\).
+Using \(Rw=(I-H)x\) and \(\ip z{Az}=\ip{Rw}x\), we obtain
+\begin{align}
+ P(z)-F(y)
+ &=\tfrac12\ip x{(I-H)x}-\ip{(I-H)x}y+\tfrac12\ip y{(I-H)y} \notag\\
+ &=\tfrac12\ip d{(I-H)d}\ \ge\ \tfrac12\norm{\nabla P(z)}^2 .
+\end{align}
+The inequality follows from \(I-H-R=HR\succeq0\).
+Apply (3) to the transformed iteration and restore the units. If \(H_0\) is
+the Hessian before centering and \(e=w^1-w^\star\), this proves
+\begin{equation}
+ F(y^N)-F(x^\star)\ \le\
+ \frac{\ip e{(I-\gamma H_0)(I+\gamma H_0)^{-1}e}}{4\gamma\rho^k}
+ \ \le\ \frac{\norm e^2}{4\gamma\rho^k}.
+\end{equation}
+This proves Theorem 1(b). The argument includes \(\gamma L=1\) because it only
+uses \(R^{1/2}\) and never inverts \(R\). For example, a component of \(e\)
+in the eigenspace of \(\gamma H_0\) at eigenvalue one contributes zero to
+the numerator in (7), even if \(g\) couples the coordinates. \qedmark
+
+\subhead{Where the scalar argument stops.} Take \(\gamma=1\),
+\(H=\operatorname{diag}(0,1/2)\), and let \(g\) be the indicator of the line
+\(\{(u,u):u\in\R\}\). The proximal map of \(g\) is the orthogonal projection
+\(J=\tfrac12\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)\).
+In the original \(w\)-coordinates the residual has matrix
+\[
+ D=A-JR=\begin{pmatrix}1/2&-1/6\\-1/2&1/2\end{pmatrix}.
+\]
+Its Jacobian is nonsymmetric, so it cannot be the gradient of a scalar
+potential in the Euclidean \(w\)-coordinates. Formula (5) provides a change
+of coordinates for this example. For a nonlinear first term a fixed
+Hessian-based change of coordinates is generally unavailable. The remaining
+problem is to control coupled nonlinear trajectories directly.
+
+\newpage
+\section{A quadratic first term above the unit-curvature threshold}
+\subhead{Proof of Theorem 1(e).} In normalized coordinates suppose
+\(I\preceq H\preceq bI\), where \(b=\lambda_{\max}(H)\).
+Keep \(A=(I+H)^{-1}\) and \(R=2A-I\). Now \(R\preceq0\). If \(b=1\)
+then \(R=0\) and the second shadow is always the optimum. For \(b>1\) put
+\[
+ C=(-R)^{1/2},\quad z=Cw,\quad
+ P(z)=\tfrac12\ip z{Az}+\psi(-Cz),\qquad
+ \alpha=\frac1{b^2-1},
+\]
+where \(\nabla\psi=\prox_g\) as in (5). Since \(A+C^2=I-A\preceq I\),
+\(P\) is convex and 1-smooth. Moreover \(P(0)=0=\min P\).
+At \(x=Aw,\ y=\prox_g(Rw)\) we have \(\nabla P(z)=Az-Cy=C(x-y)\).
+Thus the transformed trajectory follows the same gradient iteration as in (3).
+
+We show \(\alpha F(y)\le P(z)-\norm{C(x-y)}^2/2\).
+Conjugacy gives \(\psi(-Cz)=\ip{Rw}y-g(y)-\norm y^2/2\).
+Support at the centered optimum gives \(g(y)\le\ip{Rw-y}y\).
+Using \(Rw=(I-H)x\), twice the excess over \(\alpha F(y)\) is bounded below
+by a sum of the following forms in an orthonormal eigenbasis of \(H\):
+\[
+ h t X^2 + 2t\bigl(1+(h+1)\alpha\bigr)XY
+      +(1+2\alpha-\alpha h-t)Y^2,\qquad t=(h-1)/(h+1).
+\]
+Here \(h\) is the eigenvalue and \(X,Y\) are the coordinates of \(x,y\).
+The determinant of the two-by-two coefficient matrix is
+\[
+ t(1+\alpha)\bigl(1-(h^2-1)\alpha\bigr)\ge0 .
+\]
+For \(h>1\) the first diagonal entry is positive. At \(h=1\) the form is
+\((1+\alpha)Y^2\). This proves the terminal comparison.
+
+Let \(e=w^1-w^\star\) and \(H=\gamma\nabla^2 f\) in the original units.
+Applying (3) and using the largest eigenvalue of \(C^2\) gives
+\[
+ F(y^N)-F(x^\star)\le
+ \frac{(b^2-1)\ip e{(H-I)(H+I)^{-1}e}}{4\gamma\rho^k}
+ \le \frac{(b-1)^2\norm e^2}{4\gamma\rho^k}.
+\]
+This estimate holds for every \(b>1\) above. When \(b\le2\) it implies (2).
+It also holds for positive \(s\)-composable schedules with \(s=1+\sum_i h_i\)
+in place of \(\rho^k\). The calculation permits arbitrary coordinate coupling
+in \(g\), including when \(C\) is singular.\qedmark
+
+\newpage
+\section{A quadratic second term and a limit of the potential argument}
+\subhead{Proof of Theorem 1(d).} Centering reduces the second term to
+\(g(y)=\kappa\norm y^2/2\), where \(\kappa=\gamma\kappa_0\). Put
+\(a=(1+\kappa)^{-1},\ b=1-a,\ r=2a-1\).
+At an input \(w\), write \(x=\prox_f(w)\), \(p=w-x=\nabla f(x)\).
+The second shadow and the residual are
+\[
+ y=a(x-p),\qquad d=x-y=bw+rp=bx+ap .
+\]
+The Moreau envelope \(e_f(w)=f(x)+\norm p^2/2\) has gradient \(p\). Hence
+\[
+ P(w)=\tfrac b2\norm w^2+r e_f(w),\qquad \nabla P(w)=d .
+\]
+In particular \(P(0)=0\) and \(\nabla P(0)=0\). Because
+\(d=(I-R_gR_f)/2\) and \(R_gR_f\) is nonexpansive, for any two inputs
+\(\norm{\Delta d}^2\le\ip{\Delta d}{\Delta w}\).
+Thus \(\nabla P\) is monotone and 1-Lipschitz, which proves convexity
+and 1-smoothness even when \(r<0\). The DRS update is gradient descent on \(P\).
+
+Expanding the three squared norms and using \(\kappa a^2=ab\) gives
+\[
+ P(w)-\tfrac12\norm d^2-g(y)
+ =r f(x)+b\ip px .
+\]
+The tangent inequality at \(x\) gives \(\ip px\ge f(x)\).
+The smooth upper model with normalized Lipschitz bound two gives
+\(f(x-p)\le f(x)\). Since \(0<a\le1\) and \(f(0)=0\),
+\[
+ f(y)\le a f(x-p)\le a f(x)\le r f(x)+b\ip px .
+\]
+It follows that \(F(y)\le P(w)-\norm d^2/2\). Inequality (3) at the
+last point proves (2). The same proof uses only (3) for any positive
+\(s\)-composable schedule. If a quadratic \(g\) has several distinct
+eigenvalues and \(f\) is a sum of functions on its mutually orthogonal
+eigenspaces, summing the bound on the individual eigenspaces gives (2).
+Within any one eigenspace the first term may couple all coordinates.\qedmark
+
+\subhead{A failed induction invariant.}
+The stronger inequality
+\[
+ \norm{w^N}^2+(s^2-1)\norm{d_N}^2+2(s-1)F(y^N)\le\norm{w^1}^2
+\]
+holds for relaxed proximal point by the silver joint potential, but fails
+for DRS even with normalized smoothness one. Take \(f(z)=z_1^2/2\),
+\(g\) the indicator of the diagonal in \(\mathbb R^2\), \(w^1=(1,2)\),
+and \(N=2\). Write \(h=\sqrt2\) and \(s=1+h\). The first residual is
+\((-1/2,1)\); at the last query \(w^2=(1+h/2,2-h)\),
+\(y^2=(u,u)\) with \(u=1-h/2\), and
+\(d_2=((1+h/2)/2-u,2-h-u)\). The left side minus the right side is
+\(3(h-1)/4>0\). Theorem 1(b) gives the conjectured objective bound on this instance.
+
+\newpage
+\section{Exact finite-horizon certificates}
+\subhead{Proof of Theorem 1(c).} In centered coordinates put
+\(p_i=\nabla f(x^i)\), \(q_i=2x^i-w^i-y^i\in\partial g(y^i)\),
+and \(t=\nabla f(y^N)\). Use the ordered list of vectors
+\[
+ V=(w^1,p_1,q_1,\ldots,p_N,q_N,t).
+\]
+The equations \(x^i=w^i-p_i,\ y^i=w^i-2p_i-q_i,\ w^{i+1}=w^i-h_i(p_i+q_i)\) express every queried point in this list.
+For \(f\) use the samples \(0,x^1,\ldots,x^N,y^N\); for \(g\) use
+\(0,y^1,\ldots,y^N\). For each ordered pair of distinct samples from the
+same function use the nonnegative gap
+\[
+ I_{ij}=v_i-v_j-\ip{a_j}{z_i-z_j}
+                 -c\norm{a_i-a_j}^2,\qquad
+ c=\begin{cases}1/(2\ell)&\text{for }f,\\0&\text{for }g.\end{cases}
+\]
+Here \(z_i,a_i,v_i\) are a point, its chosen (sub)gradient and its value.
+Smooth convex interpolation~[5] gives the inequality with \(\ell=2\) for
+\(N\le32\), \(\ell=2\sqrt2-1\) for \(N=64\), \(\ell=17/16\) for \(N=128\), and \(\ell=1/16\) for \(N=256\). At \(N=64\) the coefficient
+is \((1+2\sqrt2)/14\). A smaller Lipschitz constant satisfies the same inequalities.
+The certificate omits the \(g\)-inequalities with \(j\) at the optimum.
+For each remaining pair let \(M_{ij}\) be the symmetric coefficient matrix
+of \(\ip{a_j}{z_i-z_j}+c\norm{a_i-a_j}^2\) in the Gram matrix
+\(\mathcal G=(\ip{V_i}{V_j})\).
+
+The data supply nonnegative multipliers \(\lambda_{ij}\) with
+\(\sum\lambda_{ij}(v_i-v_j)=-F(y^N)\). The checker constructs
+\[
+ S=\frac{e_1 e_1^{\mathsf T}}{4\rho^k}+\sum\lambda_{ij}M_{ij},\qquad
+ \frac{\norm{w^1}^2}{4\rho^k}-F(y^N)
+ =\sum\lambda_{ij}I_{ij}+\operatorname{tr}(S\mathcal G).
+\]
+It verifies \(S(2\rho^k,0,1,\ldots,0,1,0)^{\mathsf T}=0\).
+Deleting the first row and column gives a block \(B\). The checker subtracts \(2^{-32}I\) from it before testing positivity. Exact Bareiss elimination verifies the leading minors through \(N=64\). Dyadic interval elimination bounds every pivot strictly above zero, using 512 fractional bits at \(N=128\) and 768 at \(N=256\). Each Schur update rounds both endpoints outwards.
+The displayed null vector has nonzero first coordinate, so every coefficient
+vector splits into a multiple of it and a vector with first coordinate zero.
+Thus \(S\succeq0\). Both terms in the certificate identity are nonnegative.
+\qedmark
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+\(N\) & Interpolation multipliers & Rank of \(S\) & \(1/(4\rho^k)\)\\
+\midrule
+2  &16   &5  &\((\sqrt2-1)/4\)\\
+4  &46   &9  &\((3-2\sqrt2)/4\)\\
+8  &154  &17 &\((5\sqrt2-7)/4\)\\
+16 &562  &33 &\((17-12\sqrt2)/4\)\\
+32 &2146 &65 &\((29\sqrt2-41)/4\)\\
+64 &8386 &129 &\((99-70\sqrt2)/4\)\\
+128 &33154 &257 &\((169\sqrt2-239)/4\)\\
+256 &131842 &513 &\((577-408\sqrt2)/4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each field element is stored as the integer triple \((a,b,d)\) for
+\((a+b\sqrt2)/d\), \(d>0\). A solver is used to discover multipliers;
+verification uses only integer arithmetic. The last two certificates have 6,034 and 14,098 nonzero multipliers. Their search uses consecutive states. The verifier uses the original vectors \(V\).
+
+\newpage
+\section{Arbitrary quadratic pairs}
+\textbf{Theorem 2.} Bound (2) holds at every dyadic horizon for every convex
+quadratic first term with \(\gamma L\le 2\sqrt2-1\) and every convex quadratic
+second term, including a quadratic restricted to an affine subspace. The
+two Hessians may have unrelated eigenspaces.
+
+\subhead{Two finite-dimensional extensions.}
+Center and normalize as before, and use the fixed smoothness cap
+\(\ell=2\sqrt2-1\). Write \(A=R_f,\ B=R_g,\ H=(I-A)(I+A)^{-1}\)
+and \(a=(\ell-1)/(\ell+1)=1-1/\sqrt2\). Then \(A,B\) are symmetric,
+\(-aI\preceq A\preceq I,\ -I\preceq B\preceq I\).
+Every such \(B\) defines a quadratic on an appropriate subspace, by
+diagonalization with prox eigenvalues \((1+b)/2\). At input \(u=Aw\)
+its shadow is \(y=(I+B)u/2\) and \(g(y)=\ip{y}{u-y}/2\). The relaxed
+state update has matrix \((1-h/2)I+(h/2)BA\).
+
+First put \(C=[(I-A)(A+aI)]^{1/2}\), and replace the reflections by
+\[
+ A'=\begin{pmatrix}A&C\\ C&(1-a)I-A\end{pmatrix},
+ \qquad B'=\operatorname{diag}(B,0).
+\]
+The polynomial \((A'-I)(A'+aI)\) vanishes. The extra coordinate of each
+state stays zero if the initial state is \((w^1,0)\). The new shadow is
+\((y,Cw/2)\), its second cost is \(g(y)+\norm{Cw}^2/8\), and its first
+Hessian is \((I-A')/(1-a)\). Substitution and completion of a square give
+\[
+ 2\big(F'(y,Cw/2)-F(y)\big)
+ =\frac{\norm{(I+A)^{-1/2}C(y-(I+A)w/2)}^2}{1-a}\ \ge0 .
+\]
+For example, the three coefficients of this square, before division
+by \(1-a\), are \(C^2(I+A)^{-1}\), \(-C^2\) in the mixed term,
+and \(C^2(I+A)/4\). This extension increases or preserves the gap. The same identity holds for an arbitrary second term: take \(g'(u,v)=g(u)+\|v\|^2/2\). Only the extra quadratic cost enters the difference. In particular a quadratic first term at any fixed normalized cap \(L>0\) can be replaced, without decreasing the gap, by \(L\operatorname{dist}(\cdot,V)^2/2\) for a linear subspace \(V\). Use \(a=(L-1)/(L+1)\) in this first extension.
+
+For the second extension, write \(D=(I-B^2)^{1/2}\) and take
+\[
+ B'=\begin{pmatrix}B&D\\ D&-B\end{pmatrix},
+ \qquad A'=\operatorname{diag}(A,0).
+\]
+Here \(B'^2=I\). The old state is the first component of the new state
+at every update, since its recursion uses only \(BAw\).
+The shadow is \((y,DAw/2)\). Its extra first cost
+\(\norm{DAw}^2/8\) equals the old \(g(y)\), and the new second cost
+is the indicator of the \(+1\) eigenspace of \(B'\). Hence the gap is
+preserved exactly. Both extensions preserve the initial radius.
+
+\subhead{Termination at a prescribed horizon.}
+After applying the two extensions once, \(B\) has only endpoint
+eigenvalues and \(A\) has only endpoint eigenvalues on the older space
+and zero on the newest summand. Apply the first extension just to that
+zero summand, leaving the other endpoint eigenspaces of \(A\) fixed.
+The new \(B\) has its only defect, a zero block, on the summand just added.
+Alternate the extensions on the newest summand. All subsequent new couplings
+join adjacent summands. Group the space after the first two extensions as
+layer zero. A word of length \(j\) in the two reflections applied to the
+initial state is supported within the first \(j+1\) layers. Each state
+and shadow through query \(N\) uses words of length at most \(2N\).
+Finish after a first extension with more than \(2N+1\) additional layers.
+Replace the last zero block of \(B\) by \(I\). It cannot affect a queried
+state, shadow, or cost. This gives finite matrices with both reflections
+at their endpoints, for which the terminal gap dominates the original one.
+
+\newpage
+\subhead{Two projections.}
+We now have \(A=I-(1+a)P\) and \(B=2Q-I\) for orthogonal projections
+\(P,Q\). Their common reducing blocks have dimension at most two.
+Indeed diagonalize \(PQP\) on \(\operatorname{ran}P\). For a unit eigenvector
+\(e\) with eigenvalue \(0<b<1\), the normalized vector
+\((Qe-be)/\sqrt{b(1-b)}\) completes its invariant plane. Orthogonal
+eigenvectors yield orthogonal blocks. The endpoints and the remaining
+orthogonal complement give simultaneous eigendirections. It suffices to
+bound the gap on one block and sum the squared initial radii.
+With \(v=(\sqrt b,\sqrt{1-b})\) the block has
+\(A=\operatorname{diag}(-a,1)\), \(Q=vv^{\mathsf T}\), and
+\[
+ T=(I-BA)/2,\qquad p_k(t)=\prod_{h\in\pi_k}(1-ht),\qquad
+ F(y^N)=\tfrac{\ell b}{2}|v^{\mathsf T}A p_k(T)w^1|^2 .
+\]
+The choices \(b=0,1\) include the simultaneous eigendirections.
+The finite certificates cover \(1\le k\le6\), and Proposition 1 covers
+\(k=0\). Below take \(k\ge7,\ s=\rho^k>400\).
+
+\subhead{Middle range \(1/128\le b\le127/128\).}
+An integer interval calculation gives \(\rho^{14}\norm{p_7(T)}_F^2\le
+994/1000\) on this whole interval. For reproducibility,
+\texttt{quadratic\_seed.py} encloses
+\[
+ T=\begin{pmatrix}(1+a(2b-1))/2&-z\\az&b\end{pmatrix},
+ \qquad z=\sqrt{b(1-b)} .
+\]
+It begins with \(p_0=I\) and multiplies \(p_{j+1}=p_j^2(I-(1+\rho^{j-1})T)\)
+seven times. Each product is enclosed by rounding out to multiples of
+\(2^{-72}\). Integer square roots give outward bounds on the radicals.
+Bisection accepts an interval precisely when its upper bound on the scaled
+squared Frobenius norm is at most one. This takes 490 closed intervals,
+of maximum depth 18. For \(h\ge2\),
+\(\norm{I-hT}\le |1-h/2|+(h/2)\norm{BA}\le h-1\).
+Consequently \(K_j=\rho^j\norm{p_j(T)}\) in operator norm satisfies
+\(K_{j+1}\le K_j^2\) for \(j\ge1\). Thus \(K_k\le1\), and Proposition 1 at
+the last input gives \(F(y^N)\le\norm{w^1}^2/(4s^2)\).
+
+\subhead{Endpoint ranges.}
+Put \(\tau=(1-a)/2\). For \(0\le b\le1/128\) the eigenvalues \(t\le u\) of
+\(T\) have \(tu=(1+a)b/2\), \(t+u=\tau+2tu\), and separation
+\(\Delta=\sqrt{\tau^2-(1+a)^2b(1-b)}>8/25\).
+Here \(7/20<\tau<9/25\), \(a<3/10\),
+\(u\ge\Delta,\ t\le(1+a)/(256u)<1/60\), and
+\(u=(\tau-t)/(1-2t)\le\tau\). In particular \(\ell b=tu/\tau\le t\).
+The two spectral projectors have norm \(\tau/\Delta\le9/8\).
+For a rank-one real projector \(E\) of trace one,
+\(\norm E^2=\norm E_F^2=1+(E_{12}-E_{21})^2\). Apply this identity
+to \(E=(uI-T)/\Delta\) and its complement.
+
+Apply the silver joint potential of Section 2 to the scalar quadratic
+of curvature \(0\le z\le1\) with initial point one. It gives
+\[
+ |p_k(z)|^2[1+(s-1)z+s(s-1)z^2]\le1.
+\]
+Writing \(x=sz,\ \theta=(s-1)/s\ge99/100\), the denominator is at least
+\((2\sqrt\theta+\theta)x\) by the arithmetic--geometric mean inequality.
+Therefore \(\sqrt{2st}\,|p_k(t)|\le5/6\), and
+\(\sqrt{2st}\,|p_k(u)|\le \sqrt{2t}/(u\sqrt{s-1})\le1/30\).
+The amplification \(\sqrt{2s\ell b}\norm{v^{\mathsf T}A p_k(T)}\) is at most
+\((9/8)(5/6+1/30)=39/40<1\).
+
+For \(127/128\le b\le1\) the eigenvalues are \(1-t,1-u\), where \(t,u\)
+are computed at \(1-b\). This follows from the trace and determinant.
+Both eigenvalues exceed \(3/5\) and the same projector norm bound holds.
+The scalar inequality yields
+\(\norm{p_k(T)}\le(15/4)/\sqrt{s(s-1)}\le1/\sqrt{s}\).
+Apply Proposition 1 once more. This proves Theorem 2.\qedmark
+
+
+The same scalar estimate has a direct algebraic proof. Set \(D_s(z)=1+(s-1)z+s(s-1)z^2\)
+and \(h=1+s(\rho-2)\). With \(C=(\rho+4)s^3+(2\rho-2)s^2-\rho s\),
+\[
+ D_s(z)^2-(1-hz)^2D_{\rho s}(z)
+ =z(1-z)\,[h-(s-1)^2z+Cz^2].
+\]
+For \(s\ge1\), \(h\ge s/4,\ C\ge s^3\). The bracket is at least
+\(s(sz-1/2)^2\) on \([0,1]\). Induction from \(p_0=D_1=1\) therefore proves
+the estimate for all \(k\). The complete scalar argument is kernel-checked
+in \texttt{Quadratic.lean}.
+\newpage
+\subhead{The exact quadratic supremum and its limit.}
+For the cap \(\ell=2\sqrt2-1\), the proof gives an exact formula at each
+\(k\). Divide the worst quadratic gap by the right-hand side of (2),
+at a positive initial radius, and denote the resulting ratio by \(R_k\).
+Then
+\[
+ R_k=\max_{0\le b\le1}
+       2\rho^k\ell b\,\norm{v^{\mathsf T}A p_k(T)}^2 .
+\]
+Each block in the maximum is itself an admissible example. Choosing the
+initial state along its terminal row attains the row norm. The same
+supremum holds with finite-valued quadratic second terms by approximating
+a subspace indicator by \(\kappa\operatorname{dist}(\cdot,S)^2/2\)
+as \(\kappa\to\infty\). The reflections converge, as do all the finite
+matrix products and \(g(y)=\ip{y}{Aw-y}/2\).
+
+For every fixed cap \(0<L\le\ell\), the limiting worst quadratic ratio is
+\[
+ R_\infty=\max_{z\ge0}\ 2z\prod_{j=0}^{\infty}
+       (1-z\rho^{-j-2})^{2^{j+1}},
+ \qquad 0.36369174607 < R_\infty < 0.36369174609 .
+\]
+In fact the central and upper endpoint angle ranges have ratios
+\(O(1/s)\). In the lower endpoint range let \(z=st\). If \(z\to\infty\)
+the scalar bound implies \(\sqrt{st}\,|p_k(t)|=O(1/\sqrt{st})\).
+The fast eigenvalue term is uniformly \(O(1/\sqrt{s})\) after multiplication
+by \(\sqrt{st}\). If \(z\) stays bounded then \(t\to0,\ u\to\tau,\ \ell b/t\to1\)
+for \(t>0\); the row \(v^{\mathsf T}A(uI-T)/(u-t)\) tends to \((0,1)\).
+Grouping equal step sizes gives
+\[
+ p_k(z/s)=\prod_{j=0}^{k-1}(1-z/s-z\rho^{-j-2})^{2^j}
+ \ \longrightarrow\
+ \prod_{j=0}^\infty(1-z\rho^{-j-2})^{2^j}.
+\]
+The convergence is uniform on compact \(z\)-intervals. For \(j\ge J\) the
+sum of the absolute logarithmic tail contributions is bounded by a constant
+times \((2/\rho)^J+(2/\rho)^k\), since \(2/\rho<1\). The finitely many
+earlier factors converge uniformly, including at their zeros. Taking
+subsequences at the maximizing \(b\)'s proves the upper limit at the
+largest cap. For the matching lower limit at every cap, choose \(f=0\) and
+the scalar second quadratic with DRS residual eigenvalue \(t=z/s\).
+Its ratio is \(2st(1-t)p_k(t)^2\).
+
+Write \(\Xi(z)\) for the limiting objective. The scalar bound implies
+\(\Xi(z)\le2z/(1+z+z^2)<3/10\) for \(z\ge\rho^2\). At \(z=1/2\) each
+factor has \(0\le z\rho^{-j-2}<1/10\), and
+\(\sum_j2^{j+1}z\rho^{-j-2}=1\). Since
+\(\log(1-u)\ge-10u/9\) on this interval, \(\Xi(1/2)\ge e^{-10/9}>3/10\).
+On \((0,\rho^2)\), the logarithmic derivative
+\(1/z-\sum_{j\ge0}2^{j+1}/(\rho^{j+2}-z)\) is strictly decreasing
+and changes sign. This proves uniqueness of the maximizer. To verify
+the numerical enclosure, \texttt{quadratic\_seed.py} brackets its root
+in \((0.48855933455648,0.48855933455649)\).
+It sums the first 22 terms of
+\(-\log(\Xi(z)/(2z))=2\sum_{n\ge1}(z/\rho^2)^n/[n(1-2/\rho^n)]\)
+and of its logarithmic derivative test, with a geometric tail bound and
+outward-rounded integer arithmetic.
+
+\newpage
+\section{An equivalent problem on two polyhedra}
+\textbf{Theorem 3.} Fix a finite schedule, a normalized smoothness cap
+\(L>0\), and an initial radius. The supremum of the last objective gap
+over the original class in all finite dimensions is equal to the
+supremum for
+\[
+ \widetilde f=\tfrac L2\operatorname{dist}(\cdot,C)^2,\qquad
+ \widetilde g=\delta_D ,
+\]
+where \(C,D\) are disjoint polyhedra. An instance in dimension \(d\)
+can be approximated in dimension \(d+1\) with the same initial radius.
+In particular, any strict violation at any dyadic horizon gives a strict
+violation on two polyhedra at that same horizon and smoothness cap.
+
+\subhead{Finite interpolation.}
+Work with centered data. Take the first-function samples
+\(z_i=0,x^1,\ldots,x^N,y^N\), with values \(f_i\) and gradients \(p_i\).
+Write \(u_i=z_i-p_i/L,\ v_i=f_i-\norm{p_i}^2/(2L)\), and define
+\(\phi(z)=\max_i(v_i+\ip{p_i}{z-u_i})\).
+The smooth interpolation inequalities give
+\(v_i+\ip{p_i}{u_j-u_i}\le v_j\). Thus
+\(\phi(u_j)=v_j,\ p_j\in\partial\phi(u_j)\), and the envelope
+\(e_{1/L}\phi(z)=\min_u[\phi(u)+L\norm{z-u}^2/2]\) has value \(f_j\)
+and gradient \(p_j\) at \(z_j\). Equivalently, completing the square
+leaves a lower bound of \(f_j+L\norm{u-u_j}^2/2\) at every candidate \(u\).
+Likewise, the maximum \(G\) of the supports to \(g\) at \(0,y^1,\ldots,y^N\)
+retains all sampled values and chosen subgradients. Both maxima are globally
+Lipschitz, nonnegative and zero at the origin. Replacing \((f,g)\) by
+\((e_{1/L}\phi,G)\) reproduces all proximal evaluations and the terminal gap
+exactly by the optimality conditions. This construction uses at most \(N+2\)
+and \(N+1\) affine pieces, respectively.
+
+\subhead{Preserving a quadratic first term.}
+There is also a lift that changes only the second term into an indicator.
+Keep the horizontal first function \(f\) and use
+\(f(z)+Lt^2/2,\ \delta_{D_M}(z,t)\), with \(D_M\) as below and initial
+height \(-(1+L)M\). The first prox acts separately on \(z,t\). The second
+projection converges horizontally as shown below; its terminal gap is
+\(f(b_M)+G(b_M)+G(b_M)^2/(2LM^2)\). Thus the quadratic-first, arbitrary-second
+worst case already occurs as a supremum for a linear subspace and a disjoint
+polyhedron: first apply the first extension of Section 9, then this lift.
+The extra quadratic simply replaces \(V\) by \(V\times\{0\}\).
+
+\subhead{One additional coordinate.}
+For \(M>0\), form the explicit polyhedra
+\[
+ C_M=\{(z,t):t\ge\phi(z)/(LM)\},\qquad
+ D_M=\{(z,t):t\le-M-G(z)/(LM)\}.
+\]
+Their distance is \(M\), attained at \((0,0),(0,-M)\).
+The lifted primal optimum is \((0,-M)\) and its DRS fixed point is
+\((0,-(1+L)M)\). Initialize at \((w^1,-(1+L)M)\).
+
+We show convergence of all horizontal iterates as \(M\to\infty\).
+Suppose the input is \((w_M,-(1+L)M+O(M^{-1}))\) with \(w_M\to w\).
+The horizontal coordinate of its projection onto \(C_M\) minimizes
+\[
+ \tfrac12\norm{z-w_M}^2+
+    \big((1+L)/L+O(M^{-2})\big)\phi(z)+\phi(z)^2/(2L^2M^2).
+\]
+Its limit is \(u=\prox_{(1+1/L)\phi}(w)\), and its vertical coordinate
+is \(O(M^{-1})\). Indeed comparison with \(z=0\) bounds the minimizers,
+the objectives converge uniformly on bounded sets, and the limiting
+minimizer is unique. For the squared-distance first term, its proximal map
+is \((I+LP_{C_M})/(1+L)\). Hence the first horizontal shadow converges
+to \(x=(w+Lu)/(1+L)=\prox_{e_{1/L}\phi}(w)\). The last identity follows
+from \(w-u\in(1+1/L)\partial\phi(u)\) and \(L(x-u)=w-x\).
+Its vertical coordinate is \(-M+O(M^{-1})\).
+The second reflection input has horizontal limit \(2x-w\) and height
+\((L-1)M+O(M^{-1})\). Projection onto \(D_M\) now has horizontal objective
+\[
+ \tfrac12\norm{z-(2x_M-w_M)}^2+
+    \big(1+O(M^{-2})\big)G(z)+G(z)^2/(2L^2M^2).
+\]
+Its minimizer converges to \(\prox_G(2x-w)\) by the same argument.
+The height is \(-M+O(M^{-1})\). The relaxed update preserves the input
+height estimate and advances the horizontal limit by the prescribed step.
+Induction handles all queries of the fixed schedule.
+
+\newpage
+\subhead{The last shadow and objective.}
+At the final horizontal shadow \(b_M\), subtracting the exact optimal
+value \(LM^2/2\) gives the gap
+\[
+ \min_z\left\{\tfrac L2\norm{z-b_M}^2+\phi(z)+G(b_M)
+          +\frac{(\phi(z)+G(b_M))^2}{2LM^2}\right\}.
+\]
+The first three terms give a lower bound after minimization. Evaluation at
+the minimizer of those three terms gives the matching upper estimate
+with a remainder tending to zero, since \(b_M\) and these minimizers are
+bounded. Thus the gap tends to \(e_{1/L}\phi(y^N)+G(y^N)\). The initial
+radius agrees for every \(M\). The restricted class is contained in the
+original one, proving equality of the two suprema. The limit is taken at
+each fixed horizon, which suffices for the all-horizons equivalence.\qedmark
+
+\subhead{A restriction on potential counterexamples.}
+For every \(k\ge1\) and \(L\le2\), (2) holds if the first gradient is
+constant on the first shadows, including when this gradient differs from
+its value at the optimum. Section 13 proves this and characterizes all
+extremal trajectories at the horizons of Theorem 1(c).
+
+\section{Sharpness and comparison with constant relaxation}
+For \(R_0=\norm{w^1-w^\star}>0\), set \(w^1=R_0\), \(f=0\),
+\(g(z)=c|z|\), \(c=R_0/(2\gamma\rho^k)\). Every proximal evaluation
+subtracts \(\gamma c\): before the final query the input is
+\(R_0-\gamma c(\rho^k-1)=R_0/2+\gamma c\) and all earlier inputs are
+at least as large. Thus \(y^N=R_0/2\) and the gap equals the right-hand
+side of (2). This sharp instance is already known for relaxed proximal
+point~[3]. It belongs to the classes in (a)--(c). If an attained positive
+smoothness modulus is desired, add an independent term \(Lu^2/2\) to
+\(f\) and start the additional coordinate at zero.
+
+\subhead{Corollary.} On the classes in Theorem 1(a,b), every positive
+\(s\)-composable schedule in the sense of [2] has exact worst-case last
+objective gap \(R_0^2/[4\gamma(1+\sum_i h_i)]\). Both proofs use the schedule
+only through (3) with \(s=1+\sum_i h_i\). The absolute-value example attains
+equality with \(\rho^k\) replaced by \(s\).
+
+\subhead{Proposition 2.} At every \(N\ge2\), every positive constant
+relaxation, including a choice depending on \(N\), has worst-case last
+objective at least \(R_0^2/(8\gamma N)\) at the same \(R_0,\gamma\).
+
+\emph{Proof.} Normalize to \(R_0=\gamma=1\) and rescale the examples afterwards.
+Put \(m=N-1\), and write \(h>0\) for the constant. If \(mh\le2m+1\), use
+\(f=0\) and \(g(z)=|z|/[2(1+mh)]\). The preceding calculation gives
+\(1/[4(1+mh)]\ge1/(8N)\). If \(mh>2m+1\), set \(g(z)=mz^2,\ f=0\).
+The proximal map is \(w\mapsto w/(1+2m)\) and the update multiplies \(w\)
+by \(r=1-2mh/(1+2m)<-1\). Hence the final objective is
+\[
+ \frac{m\,r^{2m}}{(1+2m)^2}\ \ge\
+ \frac{m}{(1+2m)^2}\ \ge\ \frac{1}{8(m+1)}
+\]
+because \(8m(m+1)-(1+2m)^2=4m^2+4m-1>0\). \qedmark
+
+At \(N=16,32,64,128,256\), the respective ratios of the exact silver bound to this
+constant-method lower bound are \(2N/\rho^k=0.941992,0.780372,0.646481,0.535563,0.443675\).
+These certify worst-case improvements of at least \(5.80\%,21.96\%,35.35\%,46.44\%,55.63\%\)
+in the general class at the parameters of (c) (percentages rounded).
+On the classes (a) and (b) the separation holds at every \(k\ge4\).
+
+\newpage
+\section{A minimax lower bound for predetermined relaxations}
+Let \(h=(h_1,\ldots,h_n)\) be any predetermined real relaxation list. There
+are \(n\) state updates and \(N=n+1\) shadow queries. Write \(D_n(h)\) for
+the supremum of \(\gamma(F(y^N)-F^\star)/\|w^1-w^\star\|^2\) on the
+subclass \(f=0\), over all finite dimensions and positive initial radii.
+Write \(G_n(h)\) for the supremum of
+\((P(z_n)-P^\star)/\|z_0-z^\star\|^2\) over convex 1-smooth objectives,
+where \(z_{i+1}=z_i-h_{i+1}\nabla P(z_i)\).
+
+\subhead{Proposition 3.} For every \(h\),
+\[
+ G_{n+1}(h,1)\ \le\ D_n(h)\ \le\ G_n(h).
+\]
+The lower comparison already holds with a finite maximum of at most
+\(n+2\) affine functions as the second DRS term.
+
+\emph{Proof.} Normalize \(\gamma=1\).
+For the upper comparison, set \(P=e_g\), the unit Moreau envelope of
+the second term. It is convex and 1-smooth with the same minimum and
+minimizers as \(g\). Its gradient at \(w\) is \(w-\prox_g(w)\), so its
+gradient trajectory is the sequence of DRS states. At the last state,
+\(g(y^N)=P(w^N)-\|\nabla P(w^N)\|^2/2\le P(w^N)\).
+
+For the lower comparison start with any smooth instance for \(G_{n+1}(h,1)\).
+Include \(z^\star,z_0,\ldots,z_n\) in a sample set \(S\).
+For \(w\in S\) put \(u_w=w-\nabla P(w)\), \(v_w=P(w)-\|\nabla P(w)\|^2/2\), and
+\[
+ g(z)=\max_{w\in S}\{v_w+\langle\nabla P(w),z-u_w\rangle\}.
+\]
+The finite interpolation proof in Section 10 gives
+\(\prox_g(w)=u_w,\ g(u_w)=v_w\) on \(S\); the optimal plane is constant,
+so \(g(z^\star)=P^\star=\min g\). Starting at \(z_0\), DRS on \(0+g\)
+therefore visits every \(z_i\) for \(0\le i\le n\) in the same order.
+At the final shadow \(y^N=z_n-\nabla P(z_n)=z_{n+1}\), the unit-step
+descent inequality gives \(P(z_{n+1})\le v_{z_n}=g(y^N)\).
+The initial radii are identical. Taking suprema proves the proposition.
+The finite construction, equality of the entire trajectories and both terminal
+comparisons are verified in \texttt{Polyhedral.lean}.\qedmark
+
+\subhead{Consequence for the silver exponent.}
+Put \(p=\log_2(1+\sqrt2)\). Jeong and Hong [6, Thm.~1.1] prove
+\(2G_j(a)\ge c j^{-p}\) for every real list \(a\) of length \(j\ge1\)
+and an absolute constant \(c>0\). Proposition 3 gives
+\[
+             D_n(h)\ge (c/2)(n+1)^{-p}.
+\]
+The same lower bound holds on the full DRS class for any prescribed positive
+smoothness cap. In particular, choosing a different list for each horizon
+cannot improve the exponent. On the entire class of quadratic first terms
+with \(0<\gamma L\le2\sqrt2-1\) and arbitrary second terms, the minimax order is exactly
+\(\Theta(N^{-p})\) over all \(N\). The lower bound uses the zero first term.
+For the upper bound put \(k=\lfloor\log_2 N\rfloor\), prepend \(N-2^k\)
+unit relaxations to \(\pi_k\), and apply Theorem 4 to the final block.
+Each unit step is the average of the identity and a nonexpansive composition
+of reflections fixing \(w^\star\), so the prefix cannot increase the radius.
+Since \(2^k>N/2\), the bound for the block is at most \(\rho/(4N^p)\)
+in normalized units. The matching upper order for the full class still
+requires an independent proof.
+
+\newpage
+\section{Equality, stability and constant first gradients}
+
+\subhead{Equality at the certified horizons.}
+Use the centered variables and certificate of Section 8 and set \(s=\rho^k\),
+\(u=w^1/(2s)\). Let \(B\) be the principal block of \(S\) obtained by
+deleting its first row and column. The two integer checks in
+\texttt{verify.py} also certify \(B\succ 2^{-32}I\) at the horizons in
+Theorem 1(c). Subtracting the null direction
+\((2s,0,1,\ldots,0,1,0)\) separately in each Euclidean coordinate gives
+\[
+ \frac{\norm{w^1}^2}{4s}-F(y^N)
+ \ \ge\ 2^{-32}\!\left(\norm t^2+
+       \sum_{i=1}^{N}\big(\norm{p_i}^2+\norm{q_i-u}^2\big)\right).
+\]
+Indeed the residual Gram form is the quadratic form of \(B\) on the listed
+deviations, and the weighted interpolation gaps are nonnegative.
+Thus at equality \(p_i=t=0,\ q_i=u\) throughout.
+The updates then give \(x^i=w^1-(\sum_{j<i}h_j)u\) and \(y^i=x^i-u\).
+The centered first term vanishes on \([0,w^1]\) by convexity and its two
+endpoint minima. Support of \(g\) with the common slope \(u\) at the
+second shadows, together with \(g(y^N)=\ip u{y^N}\), gives
+\(g(z)=\ip uz\) on \([0,y^1]\). This identifies the queried part of every
+extremizer and quantifies the deviation of near extremizers. The estimate
+is independent of the dimension.
+
+\subhead{All horizons when the first gradient is constant on the queries.}
+Suppose \(k\ge1,\ L\le2\) in centered units and \(\nabla f(x^i)=p\)
+for all \(i\), where \(p\) may differ from \(\nabla f(0)=0\).
+Write \(H(z)=g(z)+\ip pz\). Then \(x^i=w^i-p\),
+\(y^i=\prox_H(x^i)\), and the \(x^i\) are exactly the relaxed
+proximal-point states for \(H\). Write \(x=x^N,\ y=y^N,\ d=x-y\).
+
+We use the silver history inequality of Grimmer, Shu and Wang
+[2, Prop.~6] on the unit Moreau envelope of \(H\). It gives, for any
+\(z\in\operatorname{dom}H\),
+\[
+ \norm{x^1-z}^2-4s\,[H(y)-H(z)]\ \ge\ \norm{y-z-sd}^2 .
+\]
+In detail, add to that history inequality \(2h_i\) times the support gap
+\(H(z)-H(y^i)-\ip{x^i-y^i}{z-y^i}\) for \(i<N\). The updates telescope
+to the joint inequality of Section 2 with comparator value \(H(z)\).
+Completing the square leaves the additional nonnegative term
+\(2(s+1)[H(z)-H(y)-\ip d{z-y}]\). A restriction of \(H\) to a closed
+ball containing all the shadows and \(z\) in its interior preserves the
+samples and ensures attainment of a minimum if needed.
+
+Take \(z=0\), \(a=s/(s+1)\), \(D=y-a x=(y-sd)/(s+1)\). By convexity,
+\(f(y)\le a f(x+D)+(1-a)f(D)\). Apply the smooth upper models at
+\(x,0\) and \(f(x)\le\ip px\). The result is
+\[
+ f(y)-\ip py\le \tfrac L2\norm D^2+\frac{\norm p\,\norm D}{s+1}.
+\]
+Since \(s\ge\rho\), \(4s/(s+1)\le2(s-1)\). Completing the square
+\(((s-1)\norm D-\norm p)^2\) bounds \(4s\) times the last right-hand
+side by \((s+1)^2\norm D^2+\norm p^2\). Finally monotonicity gives
+\(\ip p{x^1}\ge0\), hence \(\norm{w^1}^2\ge\norm{x^1}^2+\norm p^2\).
+Adding the comparator inequality proves (2). In particular, every strict
+counterexample in the conjectured range needs at least two distinct
+gradients among the first shadows.\qedmark
+
+\newpage
+\subhead{Verification scope and open case.} \texttt{verify.py} checks all
+eight finite-horizon certificates independently of the SDP solver.
+\texttt{OneQuery.lean} proves the one-query upper estimate from the smooth
+models and proximal support. \texttt{TwoQueries.lean} verifies the \(N=2\) bound from smooth interpolation
+and proximal support in a real inner-product space.
+\texttt{SilverTheory.lean} checks attainment for all \(k\), Proposition~2 at
+unit scale, algebraic steps in (3), (4), (6), the terminal comparison for (d),
+the exact excess in the failed induction invariant, and the common-gradient terminal estimate of Section 13.
+\texttt{Contractive.lean} proves (f) at every \(k\ge1\) and the stronger
+\(\rho^{-2k}\) bound at every \(k\ge3\), from the strong convexity and smoothness
+models, the proximal conditions and the actual silver iteration. The scalar calculus,
+higher-dimensional envelope reductions and the external silver composability
+lemma appear as mathematical proofs here. The four-query construction below disproves the all-horizon claim for arbitrary smooth convex \(f\) and closed proper convex \(g\). Theorem 2 uses the integer interval check and a scalar polynomial proof in Lean. For Theorem 3, \texttt{Polyhedral.lean} verifies finite interpolation and the vertical cost identity. The dilation and the limiting argument are proved in the text.
+
+\subhead{Independent integer check.} Set \(B_0=B-2^{-32}I\) for the principal
+block \(B\). The second method uses \(A=\lfloor 2^{80}B_0\rfloor\)
+entrywise, with floors computed by integer square roots.
+It constructs an integer triangular matrix \(T\) and computes
+\(H=TAT^{\mathsf T}\). For each row it checks
+\[
+ H_{ii}-\sum_{j\ne i}|H_{ij}|
+ >\norm{T_{i,:}}_1\sum_j\norm{T_{j,:}}_1 .
+\]
+The right side bounds the row sum of absolute errors in replacing
+\(2^{80}TB_0T^{\mathsf T}\) by \(H\). Thus the true congruence is strictly
+diagonally dominant with positive diagonal, which proves \(B\succ2^{-32}I\).
+
+\input{quadratic-first}
+\input{conservative}
+\input{simplices}
+\input{return}
+\input{cone-return}
+\input{hull-distance}
+\input{first-query}
+\newpage
+\input{shifted-blocks}
+
+\subhead{Acknowledgments.} AI tools were used to assist with exploration and verification.
+
+\newpage
+\begin{small}\raggedright
+\textbf{References}\par
+[1] H. Abbaszadehpeivasti and M. Zamani. \emph{On the convergence rate of the
+Douglas--Rachford splitting algorithm}, Conjecture 5.6. \href{https://arxiv.org/html/2509.06676v2#S5.SS1}{arXiv:2509.06676v2}.\par
+[2] B. Grimmer, K. Shu and A. L. Wang. \emph{Composing Optimized Stepsize
+Schedules for Gradient Descent}, Def.~3, Prop.~6 and Thm.~3. \href{https://arxiv.org/abs/2410.16249}{arXiv:2410.16249}.\par
+[3] S. Chikhi. \emph{Last-Iterate Performance of Gradient Descent and Relaxed
+Proximal Point via \(s\)-Composability}, Def.~1 and Thm.~4. \href{https://arxiv.org/html/2609.13765v2}{arXiv:2609.13765v2}.\par
+[4] P. Patrinos, L. Stella and A. Bemporad. \emph{Douglas--Rachford Splitting:
+Complexity Estimates and Accelerated Variants}. \href{https://arxiv.org/abs/1407.6723}{arXiv:1407.6723}.\par
+[5] A. B. Taylor, J. M. Hendrickx and F. Glineur. \emph{Smooth Strongly
+Convex Interpolation and Exact Worst-case Performance of First-order Methods}.
+\href{https://arxiv.org/abs/1502.05666}{arXiv:1502.05666}.\par
+[6] Y. Jeong and Y. Hong. \emph{Silver rate is sharp for gradient descent}, Theorem 1.1. \href{https://arxiv.org/html/2611.30100v1#S1.SS1}{arXiv:2611.30100v1}.\par
+[7] J. Bok and J. M. Altschuler. \emph{Optimized methods for composite optimization: a reduction perspective}, Prop.~5.3. \href{https://doi.org/10.1007/s10107-026-02377-7}{Mathematical Programming (2026)}.\par
+[8] A. Y. Kamri, F. Glineur and J. M. Hendrickx. \emph{On the minimal and maximal smooth convex interpolating functions}. \href{https://research.dial.uclouvain.be/entities/publication/4ae207fa-7d7f-4235-92e2-5cd78b311fbe}{Benelux Workshop on Systems and Control (2021)}.\par
+[9] \emph{Exact dimension-gap results and verification supplements for prescribed gradient-descent schedules}. \href{https://github.com/epicycloids/gradient-descent-dimension-gaps}{Project and three-step technical note}.\par
+\end{small}
+\end{document}

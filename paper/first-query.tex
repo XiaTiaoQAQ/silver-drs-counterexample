@@ -1,0 +1,113 @@
+\newpage
+\section{Centering both proximal slopes at the first query}
+Let \(L>0\), let the positive update lengths be \(h_0,\ldots,h_{e-1}\),
+and set \(H_i=\sum_{j<i}h_j,\ s=1+H_e,\ \kappa=1+1/L\).
+Choose vectors \(P_i,Q_i\) with \(P_0=Q_0=0\), and three vectors
+\(b,m,t\). Define
+\[
+ \begin{gathered}
+ W_0=0,\qquad W_{i+1}=W_i-h_i(P_i+Q_i),\quad
+ Z_i=W_i-\kappa P_i,\quad Y_i=W_i-2P_i-Q_i,\\
+ \tau_i=-H_i/s,\qquad \sigma_i=-(H_i+1)/s .
+ \end{gathered}
+\]
+The entries in each of the following lists specify time, position, slope
+in the position variables, value, and slope in the time variable.
+\[
+\begin{array}{c|ccccc}
+ & u & X & U & v & d\\ \hline
+ \text{first queries}&\tau_i& Z_i &P_i&A_i&\alpha_i\\
+ \text{first terminal}&-1&Y_e-t/L&t&A_\dagger&\alpha_\dagger\\
+ \text{first comparison}&-2&b&m&A_*&\alpha_*\\ \hline
+ \text{second queries}&\sigma_i&Y_i&Q_i&B_i&\beta_i\\
+ \text{second comparison}&-2&b+m/L& &B_*&
+\end{array}
+\]
+Set \(\alpha_0=\beta_0=0\). In each list require the support inequalities
+\[
+ v_i-v_j\ge d_j(u_i-u_j)+\langle U_j,X_i-X_j\rangle
+ \tag{25}
+\]
+for all ordered pairs for which the source \(j\) has a slope. Put
+\begin{align*}
+ \mathcal D={}& A_\dagger+B_e-A_*-B_*+
+     (\|t\|^2-\|m\|^2)/(2L)-\|b+\kappa m\|^2/(4s)\\
+ &+\bigl(\alpha_*-\sum_{i<e}h_i(\alpha_i+\beta_i)
+                      -2\alpha_e-\beta_e\bigr)/s .
+\end{align*}
+\textbf{Proposition 9.} At the given cap and schedule, a strict violation
+of the original fixed-point objective bound exists if and only if these
+data admit \(\mathcal D>0\). The first position and time slopes in each
+list are fixed at zero. The comparison point and its first slope are free.
+
+\emph{From an actual violation.} By Proposition 4 use a comparison point
+\(a\). Translate space by the initial first shadow \(x_0\) and subtract
+the affine functional with slope \(\nabla f(x_0)\) from the translated
+first term, adding it to the second. This sets the new initial state,
+first shadow and first gradient to zero and preserves the signed gap.
+Write the new second function as \(g_0+\langle q,\cdot\rangle\), where
+\(q\) is its initial proximal subgradient. With first gradients \(P_i\)
+and second subgradients \(Q_i+q\), the actual input is \(W_i-H_iq\).
+Let \(m=\nabla f(a)\), \(b=a-m/L+2sq\), and let \(t\) be the terminal
+first gradient at the last second shadow. Smooth interpolation [5]
+gives convex supporting data at a point \(x-p/L\) with slope \(p\) and
+value \(f(x)-\|p\|^2/(2L)\) for each first sample \((x,p)\).
+In the table the actual positions of these supports and those of \(g_0\)
+are precisely \(X+suq\). Use their values and set \(d=s\langle q,U\rangle\).
+This gives (25) and both zero initial slopes.
+
+\newpage
+The terminal second shadow is \(Y_e-sq\). Write \(v=b+\kappa m\).
+Completing the square gives
+\[
+ 4s\langle q,Y_e-sq-(b+m/L-2sq)\rangle
+  -\|v-2sq\|^2=4s\langle q,Y_e+m\rangle-\|v\|^2 .
+\]
+The recurrence for \(Y_e\) gives
+\(s\langle q,Y_e+m\rangle=\alpha_*-
+     \sum_{i<e}h_i(\alpha_i+\beta_i)-2\alpha_e-\beta_e\).
+Thus \(\mathcal D\) equals the actual signed gap.
+
+\emph{From data to an actual violation.} Suppose \(\mathcal D>0\). Add
+\(\delta(u-c)^2/2\) to each value and \(\delta(u-c)\) to each available
+time slope, using \(c=0\) for the first list and \(c=-1/s\) for the
+second. The initial time slopes remain zero. Each support gap at
+distinct times gains \(\delta(u_i-u_j)^2/2\). Times within each list are
+distinct, including at the comparator and the extra terminal first
+sample. Choose \(\delta>0\) small enough to preserve the strict excess.
+
+Adjoin one coordinate, take \(q=(0,R)\), and extend every sampled
+position slope \(U_j\), including \(m,t\), to
+\(\widetilde U_j=(U_j,d_j/(sR))\). Extend \(b\) by zero.
+Recompute the position column from the displayed formulas with the
+extended vectors, writing the results as \(\widetilde X_i\).
+Prescribe supports at \(\widetilde X_i+su_iq\) with the perturbed values.
+Their support products satisfy
+\[
+ \langle\widetilde U_j,
+  \widetilde X_i-\widetilde X_j+s(u_i-u_j)q\rangle
+  =\langle U_j,X_i-X_j\rangle+d_j(u_i-u_j)+O(R^{-2}).
+\]
+All inequalities hold for sufficiently large finite \(R\). The maximum
+of the first supporting planes defines a finite convex function
+\(\phi\). Its Moreau envelope with parameter \(1/L\) gives precisely
+the requested smooth values and gradients at the footprints plus
+\(\widetilde U_j/L\), by proximal optimality. The maximum of the
+second query planes defines \(g_0\), taking the prescribed values at
+all second shadows and value at most \(B_*\) at the comparator.
+Set \(g=g_0+\langle q,\cdot\rangle\). The two support equations give
+the proximal updates inductively from zero. The initial first gradient
+is zero and the initial second subgradient is exactly \(q\).
+
+The square cancellation above applies with the extended vectors.
+Their time-slope term is exact and their squared norms differ from
+the displayed ones by \(O(R^{-2})\). The actual signed comparison gap is
+therefore at least \(\mathcal D+O(R^{-2})\), and is positive at some
+finite \(R\). Proposition 4 gives an instance with a minimizer at the
+same schedule and smoothness cap.\qedmark
+
+\texttt{first\_query.py} checks (25) and realizes strict data in exact
+arithmetic. Its control starts from \(f(x)=x^2/4,\ g=0,\ w^1=1\),
+with comparator \(a=1/2\). A single relaxation of 12 gives
+\(4s\mathcal D=155/16\). The original silver relaxation passes the
+bound on the same instance.

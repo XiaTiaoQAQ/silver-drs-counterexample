@@ -1,0 +1,99 @@
+\newpage
+\section{When a short block would force failure at long horizons}
+Work at unit proximal parameter and center at the origin. Suppose the two
+convex functions are positively homogeneous of degree two. Indicators of
+closed convex cones are included. Each proximal map is then positively
+homogeneous of degree one, by scaling its defining minimization problem.
+Write \(D(w)=x(w)-y(w)\) and \(s=\rho^k\) for a block of \(2^k\) queries.
+The vectors below need only satisfy the stated endpoint conditions.
+Intermediate iterates may leave the initial line.
+
+\textbf{Proposition 7.} Suppose a block starting at \(u\ne0\) ends at
+\(w_e=-a u\) with \(D(w_e)=\lambda w_e\), where \(a>0\) and
+\(0<\lambda\le1\). If \(F(y_e)>0\) and
+\[
+ a\,[s\lambda-\rho(1-\lambda)]>1 ,
+\]
+then the same functions and the same start strictly violate (2) at every
+sufficiently large dyadic horizon. The recursion below gives a finite violating horizon.
+
+\emph{Proof.} Put \(s_j=\rho^j s\) and \(a_0=a\). If the block at level
+\(k+j\) ends at \(-a_j u\), its residual there is \(-\lambda a_j u\).
+The middle update of the doubled schedule sends this endpoint to
+\(a_j[\lambda(1+s_j/\rho)-1]u\). The hypothesis makes the coefficient
+positive at \(j=0\), hence at every later join. Homogeneity sends the
+endpoint of the second copy to \(-a_{j+1}u\), where
+\[
+ a_{j+1}=a_j^2[\lambda(1+s_j/\rho)-1],\qquad
+ F(y_{\rm end}^{(j)})=(a_j/a)^2 F(y_e).
+\]
+Define \(b_j=\lambda s_j a_j\) and
+\(t=\rho(1-\lambda)/(\lambda s)\). The exact recursion becomes
+\[
+ b_{j+1}=(1-t\rho^{-j})b_j^2 .
+\]
+We have \(0\le t<1\) and \(q=(1-t)b_0>1\). Consequently
+\((1-t)b_j\ge q^{2^j}\). The ratio of the objective to the proposed
+bound is at least
+\[
+ \frac{4 F(y_e)}{\norm u^2(1-t)^2\lambda^2s a^2}\,
+             \frac{q^{2^{j+1}}}{\rho^j}.
+\]
+This tends to infinity.\qedmark
+
+For \(0\le t<1\) the recurrence also gives the exact asymptotic growth
+threshold. The limit
+\[
+ \lim_{j\to\infty} b_j^{1/2^j}
+ =b_0\prod_{i=0}^{\infty}(1-t\rho^{-i})^{2^{-i-1}}
+\]
+follows by iterating the log recursion. At a limit of one, \(b_j\to1\), since the remaining weighted sum of log factors has magnitude bounded by
+\(-\log(1-t\rho^{-j})\) after multiplying by \(2^j\). Thus even the
+borderline case has a vanishing terminal ratio. A strict growth limit
+above one eventually satisfies the simpler finite threshold at a later
+join.
+
+\newpage
+\subhead{Checking an entire collection of rays with finitely many tests.}
+To realize prescribed points \(z_i\) with subgradients \(p_i\) by a
+nonnegative closed convex function \(H\) homogeneous of degree two, put
+\(m_i=\ip{p_i}{z_i}\). The necessary and sufficient conditions are
+\[
+ m_i\ge0,\qquad \ip{p_i}{z_j}\le\sqrt{m_i m_j}\quad\text{for all }i,j.
+\]
+Indeed, a subgradient at \(z_i\) gives \(H(z_i)=m_i/2\) by testing
+nearby multiples of \(z_i\). Its supporting inequality at \(t z_j\) for
+every \(t\ge0\) gives the displayed conditions, including the cases of
+a zero diagonal. Conversely, let
+\(K=\{z:\ip{p_i}{z}\le0\text{ whenever }m_i=0\}\) and set
+\[
+ H(z)=\iota_K(z)+\frac12
+ \left[\max\left(\{0\}\cup
+         \{\ip{p_i}{z}/\sqrt{m_i}:m_i>0\}\right)\right]^2 .
+\]
+At a positive-diagonal sample its own affine function is active in the
+maximum and gives subgradient \(p_i\) after squaring. At a zero-diagonal
+sample the maximum is zero, and \(p_i\) is a normal to \(K\) there. This
+also handles lists with all diagonals zero.
+
+For a candidate DRS block, generate the shadows from the proposed slopes
+\(p_i,q_i\) and the initial state. For the first list use
+\((x_i-p_i/L,p_i)\) and \((y_e-v/L,v)\), where \(v\) is a proposed
+terminal gradient. For the second use \((y_i,q_i)\). Apply the ray tests
+to both lists. The unit of smoothing for the first interpolant is \(1/L\):
+taking its Moreau envelope gives a convex \(L\)-smooth degree-two function
+with the prescribed gradients. Use the second interpolant directly.
+Both vanish and attain their minima at zero. The terminal value equals
+\(\ip{v+q_e}{y_e}/2\). Thus the criterion has no unknown values on
+unqueried rays.
+
+The program \texttt{ray\_return.py} checks the ordered field inequalities
+without extracting square roots. For a positive cross inner product it
+compares its square to the product of the two diagonals. To test the
+amplification calculation independently, use \(f=0\), \(g(x)=9x^2/2\)
+and \(u=1\). In a control schedule change the single base update to 2,
+giving \(s=3\), \(a=4/5\), \(\lambda=9/10\). The base and its first join
+satisfy the corresponding bound. The second join strictly exceeds it.
+Direct iteration verifies the first crossing at eight queries. The
+silver base uses \(\sqrt2\) and fails the amplification test for this
+same function pair. Finding a block that meets the criterion with the prescribed silver schedule and smoothness cap remains open.

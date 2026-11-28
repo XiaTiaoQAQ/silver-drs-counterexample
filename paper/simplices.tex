@@ -1,0 +1,149 @@
+\newpage
+\section{Strict vertex inequalities equivalent to the full conjecture}
+\textbf{Theorem 6.} Fix \(n=2^k\), \(k\ge1\), and put \(s=\rho^k\),
+\(L_*=2\sqrt2-1\). A strict counterexample in the open parameter interval exists at this horizon if and only if the following strict inequalities are feasible at \(L=L_*\). Feasibility also gives a witness with rational vertex coordinates, rational initial state and rational \(0<L<L_*\), in dimension at most \(2n+3\).
+
+Use unit proximal parameter and two vertex lists
+\[
+ C=(c_*,c_0,\ldots,c_e,c_\dagger),\qquad
+ D=(b_*,b_0,\ldots,b_e),\qquad e=n-1 .
+\]
+For a list \(S\), write \(P_S(z)=u\) in the following test to mean the strict
+vertex inequalities \(\ip{z-u}{u-v}>0\) for every other label \(v\) in \(S\).
+Require \(P_C(b_*)=c_*\), \(P_D(c_*)=b_*\), and set
+\(w_*=b_*+L(b_*-c_*)\). Starting at a free \(w_0\), require
+\[
+ P_C(w_i)=c_i,\quad x_i=(w_i+Lc_i)/(1+L),\quad
+ P_D(2x_i-w_i)=b_i,\quad w_{i+1}=w_i+h_i(b_i-x_i)\quad(i<e),
+\]
+with both projection tests and the definition of \(x_i\) also imposed at \(i=e\).
+Finally require \(P_C(b_e)=c_\dagger\) and
+\[
+ 2sL\big(\norm{b_e-c_\dagger}^2-\norm{b_*-c_*}^2\big)
+     -\norm{w_0-w_*}^2>0. \tag{23}
+\]
+The two hulls can be required to be simplices and their closest pair is unique.
+
+\subhead{Sufficiency.} The strict tests imply the ordinary projection
+inequality on each whole convex hull by taking convex combinations. Expanding
+the squared norm gives the unique projected point. At the two distinguished
+vertices the strict supporting half-spaces imply that \((c_*,b_*)\) is the
+unique closest pair. The first function is \(L\,\mathrm{dist}(\cdot,\operatorname{conv} C)^2/2\);
+the second is the indicator of \(\operatorname{conv} D\). Their DRS
+recursion is the one displayed above. Expression (23) is the conjectured
+excess multiplied by \(4s\).
+
+\subhead{Necessity before making the tests strict.} Any counterexample at a
+smaller cap is also admissible at \(L_*\). By Theorem 3, use a finite
+instance of two disjoint polyhedra at this cap with positive excess. List
+their projections at each query, both points of the optimal pair used in the
+radius, and the first-set projection of the final second shadow. Replacing the
+two polyhedra by the hulls of these lists preserves the selected projections,
+the optimal pair, the initial radius and the final value. All required
+vertex inequalities are now weak. We next make every one strict without
+changing the sign of (23).
+
+\newpage
+\subhead{Two auxiliary parabolic arcs.} The following construction applies
+to every positive finite schedule and \(L>0\). In a plane set
+\(c_*=(0,0),\ b_*=(0,-1)\). Choose \(m=1/R>0\) small and define
+\[
+ A={1\over1+(1+L)m},\quad X=(1+m)A,\quad
+ B={2X-1\over1+Lm},\quad
+ \eta=X-B={Lm(2+m)\over(1+(1+L)m)(1+Lm)} .
+\]
+Then \(B>0\) and \(0<h_i\eta<1\). Put \(v_0=1\),
+\(v_{i+1}=(1-h_i\eta)v_i\). For \(u\in\R\) let
+\[
+ C_\varepsilon(u)=(\varepsilon u,\varepsilon^2u^2/(2R)),\qquad
+ D_\varepsilon(u)=(\varepsilon u,-1-\varepsilon^2u^2/(2R)).
+\]
+Use \(c_i=C_\varepsilon(Av_i)\), \(b_i=D_\varepsilon(Bv_i)\),
+\(c_\dagger=C_\varepsilon(Bv_e/(1+m))\), and
+\(w_0=(\varepsilon,-(1+L))\). Within each list the abscissae are
+distinct. In particular \(0<B/(1+m)<A\), since
+\((1+m)(1+Lm)-[1+(1-L)m]=Lm(2+m)>0\).
+
+Evaluate the affine recursion with these labels. The horizontal state,
+first shadow and second shadow are exactly \(\varepsilon v_i\),
+\(\varepsilon Xv_i\) and \(\varepsilon Bv_i\). Their vertical coordinates
+equal the corresponding fixed-point coordinates up to \(O(\varepsilon^2)\)
+by finite induction. For a first-arc projection at abscissa \(u\), the
+input has horizontal coordinate \(\varepsilon(1+a/R)u\) and vertical
+coordinate \(-a+O(\varepsilon^2)\). Here \(a=1+L\) for the state
+queries and \(a=1\) for the last objective and nearest-pair queries.
+Subtracting the two parabolic vertices gives the support margin against
+a distinct abscissa \(v\):
+\[
+  \varepsilon^2{a\over2R}(u-v)^2+O(\varepsilon^4).
+\]
+Reflection in the vertical coordinate followed by translation gives the
+same expression on the second arc, with \(a=L\) for shadow queries and
+\(a=1\) for the optimal pair. The finitely many margins are all strictly
+positive for sufficiently small \(\varepsilon>0\).
+
+\subhead{Combining and rationalizing the lists.} Append these auxiliary
+coordinates, multiplied by \(\delta>0\), to the corresponding vertices
+and initial state of the weak instance. The affine dynamics split into the two
+coordinate groups. Each support is its old value plus \(\delta^2\) times
+a strictly positive value. The scaled excess is its old value plus
+\(\delta^2\) times a fixed real number, so remains positive for small
+\(\delta\). All tests are now open inequalities in the vertex coordinates,
+initial state and positive \(L\). Translate \(c_*\) to zero. The other
+\(2n+2\) vertices and \(w_0\) span a space of dimension at most \(2n+3\).
+Embed in \(\R^{2n+3}\) and perturb the free vectors to rational, linearly
+independent ones, which are dense there. Choose a rational \(L<L_*\)
+sufficiently close to the endpoint. All strict signs persist, and each
+list is affinely independent. This proves both directions.\qedmark
+
+\newpage
+\subhead{A semidefinite alternative without unknown function values.}
+Translate \(c_*\) to zero. Each of the \(2(n+1)^2\) support margins and (23)
+is a homogeneous quadratic form in the \(2n+3\) free vectors.
+Let \(A_j\) be its scalar symmetric matrix, and take \(A_0\) to be the
+excess matrix. At \(L_*\) their entries lie in \(\mathbb Q(\sqrt2)\).
+Define
+\[
+ \sigma_k=\max_{G\succeq0,\ \mathrm{tr}\,G=1}\min_j\mathrm{tr}(A_jG)
+ =\min_{\lambda_j\ge0,\ \sum_j\lambda_j=1}
+               \lambda_{\max}\!\left(\sum_j\lambda_j A_j\right).
+\]
+The identity follows from compact convex minimax and the Rayleigh quotient.
+There is a strict counterexample at horizon \(2^k\) exactly when
+\(\sigma_k>0\). At \(\sigma_k\le0\) an optimizing multiplier must have
+\(\lambda_0>0\), since the parabolic construction makes every support
+strict simultaneously. Equivalently, the bound at this horizon holds
+precisely when there are nonnegative \(\mu_j\) with
+\(A_0+\sum_{j>0}\mu_j A_j\preceq0\).
+Equality trajectories can occur as limits of the vertex models.
+
+The checker \texttt{simplex\_witness.py} verifies the labeled projections,
+the fixed-point radius and the sign of (23) in ordered
+\(\mathbb Q(\sqrt2)\). Its silver controls have nonpositive excess. A
+separate positive control uses a relaxation of 12 outside the silver
+schedule. The vertex projection and parabolic margin identities are
+checked in \texttt{SilverLift.lean}.
+
+\subhead{Excluding one source of apparent counterexamples.}
+Suppose that after centering there is an orthogonal projector \(P\)
+with \(\nabla f(x_i)=L P x_i\) at every first shadow, with
+\(L=L_*\) or any smaller positive cap. Then (2) holds at every silver
+horizon, even if \(f\) takes a larger value than
+\(f_0(z)=L\norm{Pz}^2/2\) at the terminal output.
+Indeed the trajectory is also a trajectory for \(f_0,g\). Put
+\(u_i=(I-P)x_i\). Smooth interpolation to the origin gives
+\(f(x_i)\le L\norm{P x_i}^2/2\), and the smooth upper model at
+\(x_i\) gives \(f(u_i)\le0\). These are thus minimizers, as is their
+convex hull with zero. At the last shadow,
+\[
+ f(y_e)\le f_0(y_e)+{L\over 2(s+1)^2}
+   \norm{(I-P)(w_e-(s+1)d_e)}^2 .
+\]
+To see this, use the smooth upper model at \(s u_e/(s+1)\), where
+the gradient vanishes, and split its squared distance orthogonally.
+For \(k\ge1\) the certificate of Theorem 4 leaves exactly
+\(\norm{(I-P)(w_e-(s+1)d_e)}^2/(4s)\) in the flat coordinates,
+in addition to nonnegative remainders. This follows from (14) at \(c=0\)
+and nonnegativity at each other eigenvalue. Since
+\(2sL\le (s+1)^2\), this pays for the extra terminal cost.
+For \(k=0\) use Proposition 1. The second function is arbitrary throughout.

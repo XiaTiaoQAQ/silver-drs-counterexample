@@ -1,0 +1,239 @@
+\section{Failure of the proposed last-iterate bound}
+\textbf{Counterexample.} There exist a convex \(9/5\)-smooth function \(f\)
+and a finite polyhedral convex function \(g\) on \(\R^{1539}\), both
+minimized at zero, for which silver-relaxed Douglas--Rachford splitting
+with \(\gamma=1\), unit initial radius, and \(N=2048=2^{11}\) satisfies
+\[
+  71.183311469
+  < \frac{F(y^{2048})-F(0)}{1/(4\rho^{11})}
+  < 71.183311470,\qquad F=f+g,\quad \rho=1+\sqrt2 .
+\]
+In particular \(\gamma L=9/5<2\sqrt2-1\). This disproves
+\href{https://arxiv.org/html/2509.06676v2\#S5.SS1}{Conjecture 5.6 of
+Abbaszadehpeivasti and Zamani}. The same local data yield counterexamples
+at every larger dyadic horizon by increasing the finite dimension.
+
+The prescribed queries and updates are
+\[
+ x=\prox_f(w),\qquad y=\prox_g(2x-w),\qquad w^+=w+h(y-x).
+\]
+There are \(2^k\) pairs \((x,y)\) and \(2^k-1\) updates before the last
+output. Write \(\pi_1=(\sqrt2)\) and
+\(\pi_{k+1}=(\pi_k,1+\rho^{k-1},\pi_k)\). The updates use \(\pi_k\).
+
+\subhead{Realizing the two functions.}
+A finite list of triples \((z_i,p_i,v_i)\) specifies locations,
+subgradients and values. Put \(c_i=\ip{p_i}{z_i}-v_i\). If
+\(v_i,c_i\ge0\) and \(\ip{p_i}{z_j}\le c_i+v_j\) for every \(i,j\), then
+\[
+ H(z)=\max\bigl(0,\max_i(\ip{p_i}{z}-c_i)\bigr)
+\]
+has \(H(0)=0\), \(H(z_i)=v_i\) and \(p_i\in\partial H(z_i)\).
+The included constant plane makes zero a global minimizer.
+We will give two such lists and use their maxima for \(\phi\) and \(g\).
+Set
+\[
+ f(x)=\min_z\left\{\phi(z)+\tfrac L2\norm{x-z}^2\right\},\qquad L=9/5 .
+\]
+For completeness, the strongly convex, coercive minimization has a unique
+solution \(z(x)\). Put \(p(x)=L(x-z(x))\in\partial\phi(z(x))\).
+The supporting plane there gives a global affine lower model for \(f\)
+with slope \(p(x)\), by minimizing that plane plus the quadratic at any
+input. Using \(z(x)\) as a trial point at input \(x+v\) gives the same
+affine upper model plus \(L\norm v^2/2\). Hence \(f\) is convex and
+differentiable with gradient \(p(x)\). Monotonicity of \(\partial\phi\)
+gives \(\norm{p(x)-p(x')}^2\le L\ip{p(x)-p(x')}{x-x'}\), proving
+\(L\)-smoothness. In particular, a first-list row prescribes the gradient
+\(p_i\) and value \(v_i+\norm{p_i}^2/(2L)\) at \(z_i+p_i/L\).
+Both functions are finite, closed, proper and convex, and
+\(f(0)=g(0)=0\), \(\nabla f(0)=0\). Thus \(w^\star=x^\star=0\).
+
+\newpage
+\section{The four queries and their integer data}
+A local vector is a pair of three-vectors, written \((v^0,v^1)\).
+Put \(u=(1,0,0)\), \(a=2/11\), \(b=31/32\), and let
+\(W_0=(u,0)\), \(W_3=(0,-au)\). Use the entries below divided by
+\(65\,536\) for the other two states, four first gradients and the
+terminal gradient. The table and the formulas on these pages specify
+both functions without a numerical optimization problem.
+
+\begin{center}
+\begin{tabular}{c rrr rrr}
+\toprule
+ &\multicolumn{3}{c}{First site}&\multicolumn{3}{c}{Second site}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\(W_1\)&29804&1327&13142&-13900&-824&13499\\
+\(W_2\)&-3490&-25084&662&-13187&2328&2039\\
+\midrule
+\(P_0\)&1031&6086&-1117&82&-25&-1458\\
+\(P_1\)&43&29&71&-224&27&-244\\
+\(P_2\)&-287&-605&531&-3944&332&-497\\
+\(P_3\)&52&1&223&-311&39&-450\\
+\(T\)&-29&72&-256&-112&11&308\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Within one block, let \((h_0,h_1,h_2)=(\sqrt2,2,\sqrt2)\). Define
+\[
+ \begin{gathered}
+ D_i=(W_i-W_{i+1})/h_i\ (i=0,1,2),\qquad D_3=bW_3,\\
+ X_i=W_i-P_i,\qquad Y_i=X_i-D_i,\qquad Q_i=D_i-P_i .
+ \end{gathered}
+\]
+The first list has the five rows
+\[
+ (X_i-P_i/L,P_i,A_i)\ (0\le i\le3),\qquad (Y_3-T/L,T,A_4).
+\]
+The second list has the four rows \((Y_i,Q_i,B_i)\), \(0\le i\le3\).
+Their respective values are
+\[
+ 10^5 A=(48,40,3,55,1),\qquad 10^5 B=(16650,3505,2185,9).
+\]
+
+\subhead{Positions in the ambient space.}
+Use 513 orthogonal copies, or sites, of \(\R^3\). For \(0\le j<512\)
+let \(E_j(v^0,v^1)\) place these two vectors in sites \(j,j+1\),
+respectively, with zeros elsewhere. Start at \(w^1=E_0W_0\) of norm one.
+Put \(R_0=1\). For \(0\le j<511\), let \(\nu_2(j+1)\) be the exponent of
+two in \(j+1\), and set
+\[
+ \eta_\ell=a\big[b(1+\rho^{\ell+1})-1\big]
+       =\frac{31\rho^{\ell+1}-1}{176},\qquad
+ R_{j+1}= R_j\eta_{\nu_2(j+1)} .
+\]
+Every scale is positive. In block \(j\), replace every local row
+\((z,p,v)\) in each list by
+\[
+ (R_j E_jz,\ R_j E_jp,\ R_j^2 v).
+\]
+These 2,560 first rows and 2,048 second rows are the lists used to define
+the two maxima. Each function is fixed before the run begins.
+
+\newpage
+\section{Verification of the supports and the updates}
+A scaled row has conjugate cost \(R_j^2 c_i\), where
+\(c_i=\ip{p_i}{z_i}-v_i\) is the cost in its local list.
+For an ordered local pair \(i,t\), write
+\(U_{it}^+=\ip{p_i^1}{z_t^0}\),
+\(U_{it}^-=\ip{p_i^0}{z_t^1}\).
+Within one block check \(c_i+v_t-\ip{p_i}{z_t}\ge0\).
+For adjacent blocks divide the global support gap by the product of
+their positive scales. The forward and backward gaps become, respectively,
+\[
+ c_i/\eta+\eta v_t-U_{it}^+,
+ \qquad \eta c_i+v_t/\eta-U_{it}^-,
+ \qquad \eta\in\{\eta_0,\ldots,\eta_8\}.
+\]
+For blocks whose indices differ by at least two the inner product is zero.
+Positivity of the costs and values proves all of these remaining supports,
+including the two directions involving the origin.
+
+The following are rational lower bounds on the minima, in units of
+\(10^{-6}\). The within-block minimum omits the diagonal, whose gaps vanish
+identically.
+\begin{center}
+\begin{tabular}{l rrrrr}
+\toprule
+ &Value&Cost&Within block&Forward&Backward\\
+\midrule
+First list &10&14&19&26&24\\
+Second list&90&106&14&12&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 788 scalar sign checks, counting the origin conditions and both
+orientations of every adjacent pair. They can be reproduced by substituting
+the printed table. For a second implementation using only integers, set
+\(U=11\cdot65536\), \(B_0=288U\). Store each point and slope multiplied by
+\(B_0\), each value and cost multiplied by \(10^5 B_0^2\). All entries then
+belong to \(\mathbb Z[\sqrt2]\). Multiply each adjacent inequality by
+the positive number \(176(31\rho^{\ell+1}-1)\) to clear the remaining
+denominator. \texttt{Counterexample.lean} checks the signs in the Lean
+kernel using \(1414213562373<10^{12}\sqrt2<1414213562374\).
+The independent script \texttt{replay\_counterexample.py} expands the
+ambient coordinates and checks both full lists by outward rounding.
+
+\subhead{The original iteration.}
+At input \(w=R_jE_j W_i\), construction of \(f\) gives
+\(\nabla f(R_jE_j X_i)=R_jE_jP_i=w-R_jE_j X_i\).
+Therefore \(x=R_jE_j X_i\) is the unique first prox. By the second
+support, \(R_jE_j Q_i\in\partial g(R_jE_jY_i)\).
+Since \(2X_i-W_i-Y_i=Q_i\), the unique second prox is
+\(y=R_jE_jY_i\). Thus the residual \(x-y=R_jE_jD_i\) advances the first
+three updates to the specified states. The recursive definition of
+\(\pi_{11}\) gives the bridge after block \(j\) as
+\(h=1+\rho^{1+\nu_2(j+1)}\): the bridge at a position divisible by
+\(2^m\) but not \(2^{m+1}\) has length \(1+\rho^{m-1}\), and its
+position here is \(4(j+1)\). The last residual in the block therefore
+sends \(R_jE_jW_3\) to
+\[
+ R_jE_j(W_3-hD_3)
+ = R_j a(bh-1) E_j(0,u)=R_{j+1}E_{j+1}(u,0).
+\]
+Induction now identifies every query of Algorithm 2 in the original paper.
+
+\newpage
+\section{Strict violation and extension to later horizons}
+For \(2^m\) blocks write \(U_m=R_{2^m-1}\). The bridge at level \(\ell\)
+occurs \(2^{m-1-\ell}\) times. Hence \(U_0=1\), \(U_{m+1}=\eta_m U_m^2\).
+The terminal first row and the last second row give the exact value
+\[
+ F(y^{4\cdot2^m})=U_m^2\,V,\qquad
+ V=A_4+B_3+\frac{\norm T^2}{2L}.
+\]
+For \(m=9\), exact comparisons in \(\mathbb Q(\sqrt2)\) yield
+\[
+\begin{aligned}
+ 3.13396714401 &< U_9 < 3.13396714402,\\
+ 0.001095937172 &< U_9^2 V < 0.001095937173,\\
+ 0.000015395984 &< 1/(4\rho^{11}) < 0.000015395985 .
+\end{aligned}
+\]
+This establishes the stated violation with an actual minimizer and a
+fixed point of the unrelaxed Douglas--Rachford operator. \qedmark
+
+\subhead{Every later dyadic horizon.}
+For each pair in either list the same integer table satisfies
+\[
+ \eta_9 v_t>U_{it}^+,\qquad \eta_9 c_i>U_{it}^- .
+\]
+The bridge factors increase with the level, so the adjacent support
+inequalities hold for every \(\ell\ge9\). We may therefore use the same
+local table with \(2^m+1\) sites for any \(m\ge9\). Since \(U_9>3\)
+and \(\eta_9>1\), the recursion gives \(U_m>3^{2^{m-9}}\).
+Even the absolute last objective gap grows without bound across this
+family of unit-radius, finite-dimensional instances. The functions and
+the dimension depend on the chosen horizon. In an instance built for
+a given \(m\), the prescribed trajectory through every earlier block
+is its actual trajectory as well.
+
+\subhead{Other certified parameters.}
+Two additional integer data files use eight-query blocks. The same
+construction and exact checker give the following results. The figures
+in the last column are strict lower bounds on the ratio to the conjecture.
+\begin{center}
+\begin{tabular}{l r r r r}
+\toprule
+Certificate &\(N\)&\(\gamma L\)&Dimension&Ratio exceeds\\
+\midrule
+\texttt{counterexample-1024.json}&1024&\(9/5\)&3999&84.17730\\
+\texttt{counterexample-unit.json}&2048&\(1\)&7967&55.87239\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, choosing the conventional proximal parameter
+\(\gamma=1/L\) still permits strict failure. Both files satisfy the same
+positive tail tests, so they also extend to every later dyadic horizon.
+
+\subhead{Reproduction.}
+From the project directory run \texttt{python3 -B shifted\_blocks.py}
+for the ordered-field check and \texttt{python3 -B replay\_counterexample.py}
+for the independent ambient-coordinate check. Each accepts a certificate
+path as its positional argument. The printed four-query data are also
+compiled into \texttt{Counterexample.lean}. The Lean kernel checks the
+local support and bridge inequalities, the tail conditions and the strict
+ratio above 71. Its \texttt{reconstruct\_pair} theorem derives both
+unrestricted proximal minimizations from the two supports. The global
+smoothness and the placement of each local row in the ambient space follow
+from the proofs on the preceding pages.

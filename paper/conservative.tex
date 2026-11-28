@@ -1,0 +1,75 @@
+\newpage
+\section{A conservative Douglas--Rachford residual}
+\textbf{Theorem 5.} Write \(D(w)=\prox_{\gamma f}(w)-
+\prox_{\gamma g}(2\prox_{\gamma f}(w)-w)\). Suppose that \(D\) is the gradient of a scalar function on \(\R^d\). For \(0<\gamma L\le2\), bound (2) holds at every \(N=2^k\), \(k\ge1\). More generally, a positive \(s\)-composable schedule with \(s=1+\sum_i h_i\ge13/3\) satisfies the bound with \(s\) in place of \(\rho^k\).
+
+\subhead{An estimate for the two envelopes.}
+Center the problem as in Section 2. Let \(U=M_f\) and \(V=M_g\) be the unit Moreau envelopes, \(p=\nabla U\), and put
+\[
+ E(w)=U(w)+V(w-2p(w))-\norm{p(w)}^2.
+\]
+The map \(D=(I-R_gR_f)/2\) is firmly nonexpansive. Its potential \(P\), normalized by \(P(0)=0\), is therefore convex and 1-smooth. Set \(K=(P-E)/2\).
+Along any absolutely continuous path in a compact set the chain rule gives
+\[
+ (K\circ z)'=\ip{D(z)}{(p\circ z)'}\quad\text{almost everywhere}.
+\]
+In particular \(K\ge0\). To see this, start the flow \(z'=-D(z)\) at any point. It stays in the ball of its initial radius by monotonicity at zero, and \((P\circ z)'=-\norm{D(z)}^2\). The map \(p\) is \(2/3\)-Lipschitz and \(3/2\)-cocoercive since the normalized first term is 2-smooth. Thus \((K\circ z)'=-\ip{z'}{(p\circ z)'}\le0\). Boundedness and \(\int_0^\infty\norm{D(z)}^2<\infty\) give a subsequence converging to a zero of \(D\). At each zero the two shadows coincide at a minimizer, so \(E=P=0\). Continuity proves the assertion.
+
+Fix the terminal state \(w\), and write \(d=D(w)\), \(x=w-p(w)\), \(y=x-d\), \(A=\ip d{p(w)-p(w-d)}\). Let \(B=f(y)-f(x)+\ip{p(w)}d\). Direct substitution into the envelopes gives
+\[
+ F(y)=P(w)-\tfrac12\norm d^2+B-2K(w).
+\]
+Put \(p'=p(w-d)\), \(x'=w-d-p'\). The smooth upper model at \(x'\), with \(y-x'=p'-p(w)\), gives
+\[
+ B\le U(w-d)-U(w)+\ip{p(w)}d+\tfrac32\norm{p'-p(w)}^2 .
+\]
+Interpolation for \(U\) in the opposite direction bounds its three terms
+\(U(w-d)-U(w)+\ip{p(w)}d\) by \(A-3\norm{p'-p(w)}^2/4\).
+Cocoercivity gives \(\norm{p'-p(w)}^2\le 2A/3\), hence \(B\le3A/2\).
+
+Write \(b(t)=-(p(w-td))'\), \(W=\int_0^1\norm{D(w-td)-d}^2\,dt\).
+Cocoercivity along the segment gives \(\int_0^1\norm{b(t)}^2\,dt\le2A/3\).
+Integration of the formula for \(K\), followed by Cauchy--Schwarz, yields
+\[
+ K(w)\ge K(w)-K(w-d)=\int_0^1\ip{D(w-td)}{b(t)}\,dt
+ \ge A-\sqrt{2AW/3}.
+\]
+In particular \(B-2K(w)\le -A/2+2\sqrt{2AW/3}\le4W/3\).
+
+\newpage
+\subhead{How the gradient-descent inequality pays for the variation.}
+Put \(v=w-(s+1)d\), \(J=\ip dw-\norm d^2/2-P(w)\ge0\).
+For \(0\le\theta\le1\), let \(z_\theta=(1-\theta)w+\theta d\). Convexity gives
+\(P(z_\theta)\le(1-\theta)P(w)+\theta P(d)\), where \(P(d)\le\norm d^2/2\) by smoothness at zero. Combining this with smooth convex interpolation from \(w\) to \(z_\theta\) gives
+\[
+ \norm{D(z_\theta)-d}^2\le2\theta J .
+\]
+Since \(z_{t/s}=w-td-(t/s)v\), Lipschitz continuity and
+\((a+b)^2\le2a^2+2b^2\) give
+\[
+ W\le\frac{2\norm v^2}{3s^2}+\frac{2J}{s}.
+\]
+The iterates of (1) are gradient descent on \(P\). Expanding its composability inequality from Section 2 gives the full residual margin
+\[
+ \norm{w^1}^2-4s\bigl(P(w)-\norm d^2/2\bigr)
+ \ \ge\ \norm v^2+2(s+1)J .
+\]
+For \(s\ge13/3\) one has \(8/(9s^2)\le1/(4s)\) and
+\(8/(3s)\le(s+1)/(2s)\). It follows that \(4s(B-2K(w))\le\norm v^2+2(s+1)J\).
+This proves the result for every such \(s\), including \(s=\rho^k\) for \(k\ge2\). For \(k=1\) apply the general two-query bound of Theorem 1(c). The one-dimensional absolute-value example attains (2).\qedmark
+
+The proof also works on an affine subspace containing the initial state and a fixed point if \(D\) takes values in its direction space there and is a gradient on that subspace. Indeed the flow, the integration segment, and the chord stay in the subspace. The two proximal shadows can leave it. In particular any invariant line through the initial state and the fixed point suffices, since the restriction of a firmly nonexpansive field to such a line has an antiderivative.
+
+\subhead{A nonlinear example with coupled coordinates.}
+In two dimensions take
+\[
+ f(z)=\bigl(\log\cosh z_1+\log\cosh(z_1+z_2)\bigr)/40.
+\]
+It is convex and \(3/40\)-smooth. Its Hessians at \((0,0)\) and \((0,1)\) do not commute, since the rank-one matrices from the two displayed linear forms do not commute and have different relative weights at those points. Put \(\varphi(w)=\norm w^2/2-2M_f(w)\).
+Its gradient \(R_f\) is 1-Lipschitz and is strongly monotone with constant at least \(37/43\). Hence \(R_f^{-1}=\nabla\varphi^*\) exists everywhere.
+Let \(\psi(z)=\norm z^2/4+3\varphi^*(z)/8\).
+Then \(\nabla\psi=(I+3R_f^{-1}/4)/2\) is the gradient of a convex function with Lipschitz constant at most \((1+129/148)/2<1\).
+Consequently \(g=\psi^*-\norm{\cdot}^2/2\) is closed proper convex with \(\prox_g=\nabla\psi\).
+The two reflections satisfy \(R_g R_f=3I/4\), so \(D=I/8\) and Theorem 5 applies. Neither term is quadratic. The Hessian calculation also rules out separability in a common orthonormal basis.
+
+When both envelope gradients are continuously differentiable, the residual has symmetric derivative precisely when \(\nabla^2 U(w)\) and \(\nabla^2 V(w-2p(w))\) commute at each \(w\). The quadratic example in Section 5 has a nonsymmetric derivative. Thus in the original smoothness interval a strict counterexample would require both a nonquadratic first term (Theorem 4) and a residual that is not a gradient (Theorem 5).

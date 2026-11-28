@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "A Counterexample to the Silver Douglas-Rachford Conjecture and Sharp Last-Shadow Bounds"
+message: "If you use these counterexamples, exact certificates, Lean 4 proofs, or manuscripts in your research, please cite this work as below."
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yifan
+    alias: XiaTiaoQAQ
+    email: wangyifan@404.fan
+repository-code: "https://github.com/XiaTiaoQAQ/silver-drs-counterexample"
+url: "https://github.com/XiaTiaoQAQ/silver-drs-counterexample"
+version: "v1.0.0"
+license: MIT
+date-released: "2026-11-28"
+keywords:
+  - Douglas-Rachford splitting
+  - silver stepsize schedule
+  - convex optimization
+  - performance estimation problem
+  - counterexample
+  - Moreau envelope
+  - Lean 4
+  - formal verification
+  - computer-assisted proof

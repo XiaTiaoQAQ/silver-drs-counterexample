@@ -1,0 +1,123 @@
+\newpage
+\section{A terminal distance between a point and a hull}
+\textbf{Theorem 7.} Fix a silver block of mass \(s=\rho^k\) and a smoothness
+cap \(0<L<2\sqrt2-1\), in the unit normalization.
+Choose vectors \(p_i,q_i\) at its queries, and two vectors \(u,m\).
+Set
+\[
+ H_i=\sum_{j<i}h_j(p_j+q_j),\qquad \kappa=1+1/L,\qquad
+ B_i=H_i+\kappa p_i,\quad V_i=H_i+2p_i+q_i .
+\]
+Adjoin \(B_*=u+\kappa m,\ V_*=u+m,\ p_*=m\). Impose
+\[
+ \langle p_i,B_j-B_i\rangle\ge0\quad(i,j\text{ including }*),\qquad
+ \langle q_i,V_j-V_i\rangle\ge0\quad(i\ne *,\ j\text{ including }*).
+\]
+Write \(K=\operatorname{conv}\{B_*,B_0,\ldots,B_e\}\) and let \(e\)
+be the terminal query. A strict counterexample to (2) exists at this cap
+and horizon if and only if these support inequalities admit
+\[
+ 2sL\,\mathrm{dist}(V_e,K)^2
+ >\|u\|^2+(2s/L)\|m\|^2. \tag{24}
+\]
+The vectors in this test span a space of dimension at most \(2\cdot 2^k+2\).
+
+\emph{Proof.} For sufficiency take the first function to be
+\(L\,\mathrm{dist}(\cdot,-K)^2/2\) and the second to be the indicator of
+\(-\operatorname{conv}\{V_j\}\), including \(V_*\). Start at zero.
+Induction gives the state \(-H_i\). Its projection onto the first hull
+is \(-B_i\), by the first support test and
+\(-H_i+B_i=\kappa p_i\). The first shadow is \(-H_i-p_i\);
+the second support test gives the second shadow \(-V_i\)
+and the proximal normal \(q_i\). At the comparison point \(a=-V_*\)
+the first projection is \(-B_*\), its gradient is \(m\), and the second
+term vanishes. Thus (24) is precisely a strict violation of (17).
+Proposition 4 supplies an original instance with a minimizer.
+
+Conversely Theorem 3 supplies a strict pair of polyhedra at the prescribed
+cap. Translate the initial state to zero, retain a minimizing comparison
+point \(a\), and write \(m\) for its first gradient, \(u=-a-m\).
+Record just the two projections at each query and the first projection
+at \(a\). The signs above are their ordinary projection inequalities.
+Shrinking the first polyhedron to the hull of the recorded points
+preserves every first query and the comparison value, and can only
+increase its distance from the final shadow. Shrinking the second
+polyhedron to the recorded shadows and \(a\) also preserves each query.
+This proves (24) and the dimension count.\qedmark
+
+\subhead{An explicit lower certificate.}
+For any vector \(t\),
+\[
+ \mathrm{dist}(v,K)^2\ge
+ 2\min_j\langle t,v-B_j\rangle-\|t\|^2.
+\]
+Completing a square gives the inequality, and \(t=v-P_Kv\) gives equality.
+It suffices to exhibit one separator with a strictly positive excess.
+The checker \texttt{shadow\_hull.py} also constructs the height slope for
+Proposition 4. In centered coordinates the affine part of the second
+function at shadow \(i\) is \(\ell_i=\langle m,V_*-V_i\rangle\).
+Choosing \(b=1+\sum_i|\ell_i|/s\) gives
+\(s b^2+\ell_i>0\) for every query. The lifted instance has squared
+initial radius \(\|u\|^2+4s^2 b^2\) and the same signed excess.
+
+\newpage
+\subhead{Two cones with a common apex suffice for the comparison test.}
+At the same cap and horizon, a strict counterexample exists exactly when
+the comparison inequality (17) fails for a first squared distance
+\(L\,\mathrm{dist}(\cdot,C)^2/2\) and a second indicator \(\iota_D\),
+with \(C,D\) finitely generated cones sharing the origin. Their generating
+directions can be confined to any prescribed positive angular aperture
+about one common axis.
+
+Only necessity requires a construction. From the proof of Theorem 7
+take bounded polytopes \(P,Q\), a comparison point \(a\in Q\), and a
+strict gap. For \(M>0\) set
+\[
+ C_M=\operatorname{cone}(P\times\{M\}),\qquad
+ D_M=\operatorname{cone}(Q\times\{M\}).
+\]
+Lift the initial state and comparison point to height \(M\). We show
+that for \(v_M\to v\), \(e_M=O(1/M)\), the projection of
+\((v_M,M+e_M)\) onto \(C_M\) has horizontal coordinate tending to
+\(P_Pv\) and vertical coordinate \(M+O(1/M)\). The same statement holds
+for \(D_M\). For a fixed generator \((b,M)\), \(b\in P\), its optimal
+nonnegative multiplier is, for all sufficiently large \(M\),
+\[
+ \alpha_M(b)=
+ \frac{\langle v_M,b\rangle+M(M+e_M)}{M^2+\|b\|^2}
+ =1+O(M^{-2})
+\]
+uniformly over \(P\). Its squared projection cost converges uniformly
+to \(\|v-b\|^2\). Compactness and uniqueness of the nearest point imply
+convergence of the minimizing horizontal coordinate. The multiplier
+estimate gives the vertical assertion and convergence of the distances.
+
+The first proximal map of a squared distance is
+\((w+LP_Cw)/(1+L)\). Reflections, the second projection and each update
+therefore preserve the asserted convergence by finite induction. The
+terminal cost, comparison cost and squared comparison radius converge
+to their polytope counterparts, including the vertical radius contribution,
+which tends to zero. Strictness persists for finite \(M\). Every generator
+makes angle at most \(\arctan(\max_{b\in P\cup Q}\|b\|/M)\)
+with the height axis. Sufficiency follows by applying Proposition 4 to
+a violating cone comparison. The comparator on the cones may have
+positive objective. At their common origin both functions vanish.
+
+\subhead{Eliminating the comparison gradient at fixed first footprint.}
+In (24) fix \(b=B_*\), and put
+\[
+ \mathcal M_b=\{m:\ 
+ \langle m,B_i-b\rangle\ge0,\quad
+ \langle q_i,m\rangle\le L\langle q_i,b-V_i\rangle\ (0\le i\le e)\}.
+\]
+Assume the sample support tests and \(\langle p_i,b-B_i\rangle\ge0\).
+All remaining comparison tests are exactly \(m\in\mathcal M_b\), with
+\(u=b-\kappa m\). Write \(c=2s/L\). For nonempty \(\mathcal M_b\),
+the least right-hand side of (24) is
+\[
+ \frac{c}{\kappa^2+c}\|b\|^2+(\kappa^2+c)\,
+ \mathrm{dist}\!\left(\frac{\kappa b}{\kappa^2+c},\mathcal M_b\right)^2 .
+\]
+This follows by completing the square in \(m\). In particular both the
+terminal distance and this conditional comparison cost are Euclidean
+projection problems on explicitly given sets.
