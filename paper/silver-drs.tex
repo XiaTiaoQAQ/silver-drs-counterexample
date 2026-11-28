@@ -19,6 +19,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\emergencystretch=1.5em
 \raggedbottom
 \begin{document}
 \begin{center}
@@ -907,7 +908,7 @@ the exact excess in the failed induction invariant, and the common-gradient term
 \(\rho^{-2k}\) bound at every \(k\ge3\), from the strong convexity and smoothness
 models, the proximal conditions and the actual silver iteration. The scalar calculus,
 higher-dimensional envelope reductions and the external silver composability
-lemma appear as mathematical proofs here. The four-query construction below disproves the all-horizon claim for arbitrary smooth convex \(f\) and closed proper convex \(g\). Theorem 2 uses the integer interval check and a scalar polynomial proof in Lean. For Theorem 3, \texttt{Polyhedral.lean} verifies finite interpolation and the vertical cost identity. The dilation and the limiting argument are proved in the text.
+lemma appear as mathematical proofs here. The four-query construction below disproves the all-horizon claim for arbitrary smooth convex \(f\) and closed proper convex \(g\); \texttt{EndToEnd\allowbreak Counterexample.lean} formalizes this refutation, its extension to all \(m \ge 9\), and unbounded divergence to \(+\infty\) end to end in the Lean~4.14.0 kernel (\texttt{lean --trust=0}, zero \texttt{sorry}, zero \texttt{native\_decide}). Theorem 2 uses the integer interval check and a scalar polynomial proof in Lean. For Theorem 3, \texttt{Polyhedral.lean} verifies finite interpolation and the vertical cost identity. The dilation and the limiting argument are proved in the text.
 
 \subhead{Independent integer check.} Set \(B_0=B-2^{-32}I\) for the principal
 block \(B\). The second method uses \(A=\lfloor 2^{80}B_0\rfloor\)

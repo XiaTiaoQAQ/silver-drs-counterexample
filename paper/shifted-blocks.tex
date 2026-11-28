@@ -226,14 +226,6 @@ In particular, choosing the conventional proximal parameter
 \(\gamma=1/L\) still permits strict failure. Both files satisfy the same
 positive tail tests, so they also extend to every later dyadic horizon.
 
-\subhead{Reproduction.}
-From the project directory run \texttt{python3 -B shifted\_blocks.py}
-for the ordered-field check and \texttt{python3 -B replay\_counterexample.py}
-for the independent ambient-coordinate check. Each accepts a certificate
-path as its positional argument. The printed four-query data are also
-compiled into \texttt{Counterexample.lean}. The Lean kernel checks the
-local support and bridge inequalities, the tail conditions and the strict
-ratio above 71. Its \texttt{reconstruct\_pair} theorem derives both
-unrestricted proximal minimizations from the two supports. The global
-smoothness and the placement of each local row in the ambient space follow
-from the proofs on the preceding pages.
+\subhead{Reproduction and formal verification.}
+The printed four-query counterexample, its global convexity and \(9/5\)-smoothness, both unrestricted proximal maps, all \(2048\) proximal pairs and \(2047\) recursive silver updates, the \(71\times\) violation, the extension to every \(m \ge 9\), and divergence of the unit-radius terminal gaps to \(+\infty\) are formally proved end to end in Lean~4.14.0 (\texttt{Counterexample.lean} and \texttt{EndToEnd\allowbreak Counterexample.lean}, theorem \texttt{conjecture\_\allowbreak 5\_\allowbreak 6\_\allowbreak counterexample}) with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and no Python dependence, checked via \texttt{lake build} and \texttt{lake env lean --trust=0 EndToEnd\allowbreak Counterexample.lean} (axioms: \texttt{[propext, Classical.choice, Quot.sound]}).
+Independently, \texttt{python3 -B shifted\_blocks.py} (exact \(\mathbb{Q}(\sqrt{2})\)) and \texttt{python3 -B replay\_counterexample.py} (224-bit outward-rounded ambient replay) verify all three certificates above.

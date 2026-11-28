@@ -20,6 +20,7 @@
 \newcommand{\subhead}[1]{\smallskip\noindent\textbf{#1}\quad}
 \setlength{\parskip}{.34em}
 \setlength{\parindent}{0pt}
+\emergencystretch=1.5em
 \raggedbottom
 \begin{document}
 \begin{center}
@@ -33,7 +34,7 @@ We disprove Conjecture~5.6 of Abbaszadehpeivasti and Zamani (\href{https://arxiv
 For \(\gamma=1\), \(L=9/5 < 2\sqrt{2}-1\), and \(N = 2048 = 2^{11}\), we construct an explicit \(L\)-smooth convex function \(f\) (the Moreau envelope of a finite polyhedral convex function) and a finite polyhedral convex function \(g\) on \(\R^{1539}\), both minimized at zero with unit initial radius, whose terminal objective gap exceeds the conjectured upper bound \(1/(4\gamma\rho^{11})\) by a factor strictly between \(71.183311469\) and \(71.183311470\).
 Additional certificates establish violations exceeding \(84.17730\times\) at \(N=1024\) (\(\gamma L = 9/5\)) and \(55.87239\times\) at the standard proximal parameter \(\gamma L = 1\) (\(N=2048\)).
 Moreover, replicating the same finite integer table along consecutive orthogonal coordinate sites produces strict counterexamples at every larger dyadic horizon \(N = 2^k\), with the unit-radius last-iterate objective gap diverging to \(+\infty\).
-All supporting inequalities, bridge updates, tail conditions, and ratio bounds are independently verified by exact \(\mathbb{Q}(\sqrt{2})\) arithmetic, outward-rounded ambient-coordinate interval arithmetic (\(10{,}757{,}122\) ordered support pairs), and the Lean~4.14.0 kernel (\texttt{Counterexample.lean}, zero \texttt{sorry}, zero custom axioms).
+The entire \(N=2048\) counterexample on \(\R^{1539}\)---including global convexity, closedness, \(5/9\)-cocoercivity and \(9/5\)-Lipschitzness of \(\nabla f\), origin optimality, all \(2048\) proximal pairs, all \(2047\) silver updates, the \(71\times\) violation, and unbounded divergence across all \(m \ge 9\)---is formally proved end to end in the Lean~4.14.0 kernel (\texttt{EndToEnd\allowbreak Counterexample.lean}, \texttt{lean --trust=0}, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}), and independently cross-checked by exact \(\mathbb{Q}(\sqrt{2})\) and outward-rounded ambient-coordinate interval arithmetic (\(10{,}757{,}122\) ordered support pairs).
 
 \medskip
 {\renewcommand{\newpage}{\medskip}\input{shifted-blocks}}
@@ -52,7 +53,7 @@ All supporting inequalities, bridge updates, tail conditions, and ratio bounds a
 \end{figure}
 
 \subhead{Code and Acknowledgments.}
-All exact certificates, zero-dependency Python verifiers (\texttt{shifted\_blocks.py}, \texttt{replay\_counterexample.py}), Lean~4.14.0 modules (\texttt{Counterexample.lean} and companion files), and the accompanying full manuscript (\texttt{paper/silver-drs.pdf}) are available at \url{https://github.com/XiaTiaoQAQ/silver-drs-counterexample}.
+All exact certificates, zero-dependency Python verifiers (\texttt{shifted\_blocks.py}, \texttt{replay\_counterexample.py}), Lean~4.14.0 modules (\texttt{EndToEnd\allowbreak Counterexample.lean}, \texttt{Counterexample.lean}, and companion files), and the accompanying full manuscript (\texttt{paper/silver-drs.pdf}) are available at \url{https://github.com/XiaTiaoQAQ/silver-drs-counterexample}.
 AI tools were used to assist with exploration and verification.
 
 \medskip

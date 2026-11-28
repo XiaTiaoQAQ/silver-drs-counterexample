@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/XiaTiaoQAQ/silver-drs-counterexample"
 url: "https://doi.org/10.5281/zenodo.24619665"
 doi: "10.5281/zenodo.24619665"
-version: "v1.0.0"
+version: "v1.1.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24619665"
